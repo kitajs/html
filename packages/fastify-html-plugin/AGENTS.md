@@ -151,7 +151,7 @@ export default fastifyKitaHtml
 ### Building
 
 ```bash
-pnpm build  # Compiles TypeScript with tsgo
+pnpm build  # Compiles TypeScript with tsc
 ```
 
 ### Testing

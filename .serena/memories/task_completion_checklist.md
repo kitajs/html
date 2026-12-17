@@ -32,7 +32,7 @@ When completing a coding task in this project, follow these steps:
 
 ## 5. Build
 
-- [ ] Build succeeds: `pnpm build` (uses tsgo - native TypeScript compiler)
+- [ ] Build succeeds: `pnpm build` (uses tsc - native TypeScript compiler)
 - [ ] No build warnings or errors
 - [ ] Type definitions (.d.ts) are correctly generated in `dist/`
 

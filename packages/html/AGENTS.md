@@ -161,7 +161,7 @@ Arrays in the `class` attribute are joined with filtering:
 ### Building
 
 ```bash
-pnpm build  # Compiles TypeScript with tsgo
+pnpm build  # Compiles TypeScript with tsc
 ```
 
 ### Testing

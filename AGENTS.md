@@ -192,25 +192,24 @@ methodology.
 
 ## Tech Stack
 
-| Tool                | Purpose                              |
-| ------------------- | ------------------------------------ |
-| **pnpm**            | Package manager (required)           |
-| **TypeScript 7.1**  | Language (6 via the `ts6` catalog)   |
-| **tsgo**            | TypeScript compiler (native preview) |
-| **Vitest**          | Test runner                          |
-| **c8/v8**           | Code coverage                        |
-| **Prettier**        | Code formatting                      |
-| **Husky**           | Git hooks                            |
-| **pnpm versioning** | Version management (`pnpm change`)   |
+| Tool                | Purpose                            |
+| ------------------- | ---------------------------------- |
+| **pnpm**            | Package manager (required)         |
+| **TypeScript 7.1**  | Language (6 via the `ts6` catalog) |
+| **tsc**             | TypeScript compiler                |
+| **Vitest**          | Test runner                        |
+| **c8/v8**           | Code coverage                      |
+| **Prettier**        | Code formatting                    |
+| **Husky**           | Git hooks                          |
+| **pnpm versioning** | Version management (`pnpm change`) |
 
 ## Configuration
 
-TypeScript 7.1 (the `next` nightly pinned in the default catalog) is the workspace
-default. Only code that needs the TypeScript 6 JavaScript API uses the `ts6` catalog:
-`ts-html-plugin`, the docs site (twoslash, TypeDoc) and the root
-(`prettier-plugin-organize-imports`). The `plugins` entry and VS Code settings below only
-load the deprecated plugin in packages that still use TypeScript 6; user projects on
-TypeScript 7.1+ omit them and run `kita-html check`.
+TypeScript 7.1 (the default catalog) is the workspace default. Only code that needs the
+TypeScript 6 JavaScript API uses the `ts6` catalog: `ts-html-plugin`, the docs site
+(twoslash, TypeDoc) and the root (`prettier-plugin-organize-imports`). The `plugins` entry
+and VS Code settings below only load the deprecated plugin in packages that still use
+TypeScript 6; user projects on TypeScript 7.1+ omit them and run `kita-html check`.
 
 ### TypeScript (tsconfig.json)
 

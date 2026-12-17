@@ -64,14 +64,13 @@ test/
 ## Development
 
 ```bash
-pnpm build        # tsgo -p tsconfig.build.json
+pnpm build        # tsc -p tsconfig.build.json
 pnpm test         # vitest; cli.test.ts requires a build first
-pnpm test-types   # tsgo --noEmit
+pnpm test-types   # tsc --noEmit
 ```
 
-The package uses TypeScript 7.1 from the default pnpm catalog, pinned to a nightly until
-7.1 is stable. Only `ts-html-plugin`, the docs site and the root use TypeScript 6 (`ts6`
-catalog).
+The package uses TypeScript 7.1 from the default pnpm catalog. Only `ts-html-plugin`, the
+docs site and the root use TypeScript 6 (`ts6` catalog).
 
 The JSON Schema exported as `@kitajs/html-cli/check-report.schema.json` is generated at
 build time from `src/reporters/json-report.ts`. Change the types and their JSDoc tags

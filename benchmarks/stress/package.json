@@ -4,19 +4,16 @@
   "private": true,
   "type": "commonjs",
   "scripts": {
-    "bench:codspeed": "NODE_ENV=production vitest bench --run",
-    "build": "tsgo",
-    "stress": "NODE_ENV=production node lib/run.js"
+    "bench:stress": "NODE_ENV=production node lib/run.js",
+    "build": "tsc"
   },
   "dependencies": {
     "@kitajs/html": "workspace:*",
-    "@typescript/native-preview": "catalog:",
     "tslib": "catalog:",
     "typescript": "catalog:"
   },
   "devDependencies": {
-    "@codspeed/vitest-plugin": "^6.1.1",
-    "@types/node": "catalog:",
-    "vitest": "catalog:"
+    "@codspeed/core": "^6.1.1",
+    "@types/node": "catalog:"
   }
 }

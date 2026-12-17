@@ -5,7 +5,6 @@
     "jsxImportSource": "self-html",
     "outDir": "./dist",
     "skipLibCheck": false,
-    "rootDir": "./src",
     "types": ["node"],
     // Redirect self-html imports to source files so TypeScript doesn't follow
     // package.json exports into dist/, which would cause duplicate JSX namespace

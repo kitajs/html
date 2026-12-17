@@ -21,16 +21,15 @@
     "!dist/*.tsbuildinfo"
   ],
   "scripts": {
-    "build": "tsgo -p tsconfig.build.json",
+    "build": "tsc -p tsconfig.build.json",
     "test": "vitest --coverage --typecheck --run",
-    "test-types": "tsgo --noEmit"
+    "test-types": "tsc --noEmit"
   },
   "devDependencies": {
     "@kitajs/html": "workspace:^",
     "@types/express": "catalog:",
     "@types/jsdom": "catalog:",
     "@types/node": "catalog:",
-    "@typescript/native-preview": "catalog:",
     "@vitest/coverage-v8": "catalog:",
     "express": "catalog:",
     "jsdom": "catalog:",

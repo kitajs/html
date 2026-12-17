@@ -39,9 +39,9 @@ concatenated string is read.
 Only JSX runtimes are compared. Every one of them pays one function call per element and
 renders the same source code, so the rows compare like with like.
 
-`pnpm stress` renders each feature in isolation (attributes, class arrays, style objects,
-escaping, fragments, async components and Suspense streaming) and can record a cpu and
-heap profile of each one.
+`pnpm bench:stress` renders each feature in isolation (attributes, class arrays, style
+objects, escaping, fragments, async components and Suspense streaming) and can record a
+cpu and heap profile of each one.
 
 ## Implementation details
 
