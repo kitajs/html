@@ -77,6 +77,21 @@ It has nothing to compare against. Use it to profile a single feature, or to com
 change by running it before and after on the same idle machine. `--time <ms>` sets how
 long each scenario runs, the default is 2000.
 
+## CodSpeed
+
+The same scenarios, plus `escapeHtml` on clean and dirty strings, run as vitest benchmarks
+in [`stress/bench`](./stress/bench). The
+[CodSpeed workflow](../.github/workflows/codspeed.yml) measures them in CPU simulation on
+every pull request and push to `next`, and comments on the pull request when a scenario
+gets slower. Results are at
+[app.codspeed.io/kitajs/html](https://app.codspeed.io/kitajs/html).
+
+```sh
+pnpm bench:codspeed
+```
+
+Outside CodSpeed, this prints vitest's own timings, which are as noisy as any local run.
+
 ## Versions
 
 ```json
