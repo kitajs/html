@@ -9,6 +9,10 @@
     - fix-delayed-suspense-boundary
     - release-suspense-on-head
     - vast-elephants-doubt
+'@kitajs/express-html-plugin@5.0.0-next.2':
+  dir: packages/express-html-plugin
+  intents:
+    - mighty-clocks-repeat
 '@kitajs/fastify-html-plugin@5.0.0-next.2':
   dir: packages/fastify-html-plugin
   intents:
@@ -26,10 +30,15 @@
   dir: packages/fastify-html-plugin
   intents:
     - lucky-tigers-sip
+    - mighty-clocks-repeat
 '@kitajs/h3-html-plugin@5.0.0-next.0':
   dir: packages/h3-html-plugin
   intents:
     - add-h3-nitro-html-plugins
+'@kitajs/h3-html-plugin@5.0.0-next.1':
+  dir: packages/h3-html-plugin
+  intents:
+    - mighty-clocks-repeat
 '@kitajs/html-cli@5.0.0-next.0':
   dir: packages/cli
   intents:
@@ -40,6 +49,7 @@
   dir: packages/cli
   intents:
     - lucky-tigers-sip
+    - mighty-clocks-repeat
 '@kitajs/html@5.0.0-next.1':
   dir: packages/html
   intents:
@@ -73,10 +83,18 @@
   intents:
     - angry-mugs-beg
     - polite-ducks-turn
+'@kitajs/html@5.0.0-next.5':
+  dir: packages/html
+  intents:
+    - mighty-clocks-repeat
 '@kitajs/nitro-html-plugin@5.0.0-next.0':
   dir: packages/nitro-html-plugin
   intents:
     - add-h3-nitro-html-plugins
+'@kitajs/nitro-html-plugin@5.0.0-next.1':
+  dir: packages/nitro-html-plugin
+  intents:
+    - mighty-clocks-repeat
 '@kitajs/ts-html-plugin@5.0.0-next.2':
   dir: packages/ts-html-plugin
   intents:
@@ -99,3 +117,4 @@
   dir: packages/ts-html-plugin
   intents:
     - lucky-tigers-sip
+    - mighty-clocks-repeat
