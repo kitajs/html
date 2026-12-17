@@ -4,6 +4,7 @@
   "private": true,
   "type": "commonjs",
   "scripts": {
+    "bench:codspeed": "NODE_ENV=production vitest bench --run",
     "build": "tsgo",
     "stress": "NODE_ENV=production node lib/run.js"
   },
@@ -14,6 +15,8 @@
     "typescript": "catalog:"
   },
   "devDependencies": {
-    "@types/node": "catalog:"
+    "@codspeed/vitest-plugin": "^6.1.1",
+    "@types/node": "catalog:",
+    "vitest": "catalog:"
   }
 }

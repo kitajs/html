@@ -1,6 +1,6 @@
 {
   "name": "@kitajs/html",
-  "version": "5.0.0-next.3",
+  "version": "5.0.0-next.4",
   "description": "Fast and type safe HTML templates using TypeScript.",
   "homepage": "https://github.com/kitajs/html/tree/master/packages/html#readme",
   "bugs": "https://github.com/kitajs/html/issues",
@@ -18,6 +18,7 @@
     ".": "./dist/index.js",
     "./all-types": "./all-types.d.ts",
     "./alpine": "./alpine.d.ts",
+    "./custom-elements": "./custom-elements.d.ts",
     "./error-boundary": "./dist/error-boundary.js",
     "./hotwire-turbo": "./hotwire-turbo.d.ts",
     "./htmx": "./htmx.d.ts",

@@ -1,5 +1,11 @@
 # @kitajs/ts-html-plugin
 
+## 5.0.0-next.4
+
+### Patch Changes
+
+- Update dependencies
+
 ## 5.0.0-next.3
 
 ### Major Changes
@@ -40,8 +46,8 @@
     after rendering).
   - Suppression names were over-matched: `safetyRating`, `escaped` and functions like
     `escapeRoom()` no longer suppress diagnostics. `safe`-prefixed names now require a
-    camelCase boundary, only `escapeHtml()`/`escape()` calls and the ` e`
-    ``template tag count as escapers, and`as 'safe'` is the only accepted literal cast.
+    camelCase boundary, only `escapeHtml()`/`escape()` calls and the ` e` ``template tag
+    count as escapers, and`as 'safe'` is the only accepted literal cast.
 
 - Replace Chalk and Yargs with Node.js native CLI utilities
 
