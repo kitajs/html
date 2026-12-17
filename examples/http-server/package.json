@@ -5,13 +5,12 @@
   "scripts": {
     "start": "tsx --watch src/server.ts",
     "test": "kita-html check",
-    "test-types": "tsgo --noEmit"
+    "test-types": "tsc --noEmit"
   },
   "dependencies": {
     "@kitajs/html": "workspace:*",
     "@kitajs/html-cli": "workspace:*",
     "@types/node": "catalog:",
-    "@typescript/native-preview": "catalog:",
     "tslib": "catalog:",
     "tsx": "catalog:",
     "typescript": "catalog:"

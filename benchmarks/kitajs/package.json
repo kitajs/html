@@ -4,11 +4,10 @@
   "private": true,
   "main": "dist/index.js",
   "scripts": {
-    "build": "tsgo"
+    "build": "tsc"
   },
   "dependencies": {
     "@kitajs/html": "workspace:*",
-    "@typescript/native-preview": "catalog:",
     "tslib": "catalog:",
     "typescript": "catalog:"
   }

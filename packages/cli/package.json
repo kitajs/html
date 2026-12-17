@@ -27,10 +27,10 @@
     "!dist/*.tsbuildinfo"
   ],
   "scripts": {
-    "build": "tsgo -p tsconfig.build.json && pnpm build-schema",
+    "build": "tsc -p tsconfig.build.json && pnpm build-schema",
     "build-schema": "ts-json-schema-generator --path src/reporters/json-report.ts --type JsonReport --tsconfig tsconfig.build.json --no-type-check --out dist/check-report.schema.json",
     "test": "vitest --coverage --run",
-    "test-types": "tsgo --noEmit"
+    "test-types": "tsc --noEmit"
   },
   "oclif": {
     "bin": "kita-html",
@@ -51,20 +51,19 @@
     }
   },
   "dependencies": {
-    "@oclif/core": "^5.1.12",
+    "@oclif/core": "^5.1.18",
     "@oclif/plugin-autocomplete": "^4.0.6",
-    "@oclif/plugin-help": "^7.0.8",
+    "@oclif/plugin-help": "^7.0.13",
     "@oclif/plugin-not-found": "^4.0.7",
-    "@oclif/plugin-version": "^3.0.11",
+    "@oclif/plugin-version": "^3.0.14",
     "@oclif/plugin-warn-if-update-available": "^4.0.5"
   },
   "devDependencies": {
     "@kitajs/html": "workspace:^",
     "@oclif/test": "^5.0.3",
     "@types/node": "catalog:",
-    "@typescript/native-preview": "catalog:",
     "@vitest/coverage-v8": "catalog:",
-    "ts-json-schema-generator": "^2.9.0",
+    "ts-json-schema-generator": "^2.10.0",
     "typescript": "catalog:",
     "vitest": "catalog:"
   },

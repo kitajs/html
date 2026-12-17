@@ -202,7 +202,7 @@ Detection is based on tag name casing (uppercase = component).
 ### Building
 
 ```bash
-pnpm build  # Compiles TypeScript with tsgo
+pnpm build  # Compiles TypeScript with tsc
 ```
 
 ### Testing

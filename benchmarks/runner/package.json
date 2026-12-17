@@ -16,7 +16,7 @@
     "@kitajs/bench-html-react": "workspace:*",
     "@kitajs/bench-html-reactjsx": "workspace:*",
     "mitata": "1.0.34",
-    "preact-render-to-string": "6.6.6",
+    "preact-render-to-string": "6.8.4",
     "prettier": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:"

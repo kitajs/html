@@ -4,11 +4,10 @@
   "private": true,
   "main": "dist/index.js",
   "scripts": {
-    "build": "tsgo"
+    "build": "tsc"
   },
   "dependencies": {
-    "@typescript/native-preview": "catalog:",
-    "hono": "^4.13.18",
+    "hono": "^5.0.3",
     "tslib": "catalog:",
     "typescript": "catalog:"
   },

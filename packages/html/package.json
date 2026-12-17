@@ -35,17 +35,16 @@
     "!dist/*.tsbuildinfo"
   ],
   "scripts": {
-    "build": "tsgo -p tsconfig.build.json",
+    "build": "tsc -p tsconfig.build.json",
     "prepack": "node ./scripts/copy-skills.mjs",
     "test": "vitest --coverage --typecheck --run",
-    "test-types": "tsgo --noEmit"
+    "test-types": "tsc --noEmit"
   },
   "dependencies": {
-    "csstype": "3.2.3"
+    "csstype": "3.2.4"
   },
   "devDependencies": {
     "@types/node": "catalog:",
-    "@typescript/native-preview": "catalog:",
     "@vitest/coverage-v8": "catalog:",
     "c8": "catalog:",
     "jsdom": "catalog:",
