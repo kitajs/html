@@ -1,0 +1,18 @@
+{
+  "name": "@kitajs/example-http-server",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "tsx --watch src/server.ts",
+    "test": "kita-html check",
+    "test-types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@kitajs/html": "workspace:*",
+    "@kitajs/html-cli": "workspace:*",
+    "@types/node": "catalog:",
+    "tslib": "catalog:",
+    "tsx": "catalog:",
+    "typescript": "catalog:"
+  }
+}

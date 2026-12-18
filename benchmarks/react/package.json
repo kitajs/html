@@ -7,12 +7,12 @@
     "build": "tsc"
   },
   "dependencies": {
-    "react": "^18.3.1",
-    "tslib": "^2.8.1",
-    "typescript": "^5.9.2"
+    "react": "catalog:",
+    "tslib": "catalog:",
+    "typescript": "catalog:"
   },
   "devDependencies": {
-    "@types/node": "^22.13.13",
-    "@types/react": "^18.3.12"
+    "@types/node": "catalog:",
+    "@types/react": "catalog:"
   }
 }

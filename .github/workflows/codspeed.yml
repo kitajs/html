@@ -1,0 +1,44 @@
+name: CodSpeed
+
+on:
+  push:
+    branches:
+      - next
+      - master
+  pull_request:
+  # Allows CodSpeed to trigger backtest performance analysis to generate initial data
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  benchmarks:
+    name: Run benchmarks
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup pnpm, node and install packages
+        uses: pnpm/setup@v3
+        with:
+          node-version-file: .nvmrc
+          cache: true
+          require-lockfile: true
+
+      # Built outside the measurement, so only the benchmarks run under CodSpeed
+      - name: Build
+        run: pnpm turbo run build --filter=@kitajs/bench-html-stress
+
+      - name: Run benchmarks
+        uses: CodSpeedHQ/action@v5
+        with:
+          mode: simulation
+          run: pnpm -F @kitajs/bench-html-stress bench:stress
