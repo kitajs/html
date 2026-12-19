@@ -15,8 +15,8 @@ pnpm build
 # Build specific package (from root)
 pnpm --filter "@kitajs/html" build
 
-# Build uses tsgo (native TypeScript compiler preview)
-# Each package has: pnpm build -> tsgo -p tsconfig.build.json
+# Build uses tsc (TypeScript 7.1 native compiler)
+# Each package has: pnpm build -> tsc -p tsconfig.build.json
 ```
 
 ### Testing
@@ -78,7 +78,7 @@ Git hooks are managed by Husky:
 
 ```bash
 cd packages/html
-pnpm build    # Build with tsgo
+pnpm build    # Build with tsc
 pnpm test     # Run vitest with coverage and typecheck
 ```
 
@@ -86,7 +86,7 @@ pnpm test     # Run vitest with coverage and typecheck
 
 ```bash
 cd packages/ts-html-plugin
-pnpm build    # Build with tsgo
+pnpm build    # Build with tsc
 pnpm test     # Run vitest with coverage and typecheck
 ```
 
@@ -94,7 +94,7 @@ pnpm test     # Run vitest with coverage and typecheck
 
 ```bash
 cd packages/fastify-html-plugin
-pnpm build    # Build with tsgo
+pnpm build    # Build with tsc
 pnpm test     # Run vitest with coverage and typecheck
 ```
 

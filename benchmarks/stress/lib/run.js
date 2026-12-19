@@ -1,10 +1,17 @@
 // Renders each scenario in a loop and reports its time per render. Optionally records a
-// cpu profile and a sampling heap profile per scenario.
+// cpu profile and a sampling heap profile per scenario. Under the CodSpeed runner, each
+// scenario is instead measured once in CPU simulation, see measureWithCodSpeed.
 //
 // Usage: node lib/run.js [...filters] [--cpu-prof] [--heap-prof] [--time <ms>]
 //
 // Profiles are written to ./profiles and open in Chrome DevTools or speedscope.
 // Compare numbers only between runs on the same idle machine, see benchmarks/README.md.
+
+const codspeed = require('@codspeed/core')
+
+// The CodSpeed runner first starts node only to read the V8 flags it needs, then restarts
+// it with them. This exits during that first start, so it must run before anything else.
+codspeed.tryIntrospect()
 
 const { mkdirSync, writeFileSync } = require('node:fs')
 const { Session } = require('node:inspector/promises')
@@ -59,7 +66,56 @@ function format(us) {
   return us >= 1000 ? `${(us / 1000).toFixed(2)} ms` : `${us.toFixed(1)} µs`
 }
 
+const selected = () =>
+  Object.entries(scenarios).filter(
+    ([name]) => !filters.length || filters.some((filter) => name.includes(filter))
+  )
+
+/**
+ * Simulation counts instructions instead of time, so a single render per scenario gives a
+ * stable result, and the long timed loops above would only slow the run down by orders of
+ * magnitude. Mirrors what @codspeed/tinybench-plugin does for each task.
+ */
+async function measureWithCodSpeed() {
+  if (codspeed.getInstrumentMode() !== 'analysis') {
+    throw new Error('Only the CodSpeed simulation and memory modes are supported')
+  }
+
+  const { InstrumentHooks } = codspeed
+  const file = codspeed.getCallingFile(0)
+
+  codspeed.setupCore()
+
+  for (const [name, render] of selected()) {
+    const uri = `${file}::${name}`
+    const run = async () => {
+      const html = render()
+      consume(typeof html === 'string' ? html : await html)
+    }
+
+    await codspeed.optimizeFunction(run)
+    global.gc?.()
+
+    await codspeed.wrapWithRootFrame(async () => {
+      InstrumentHooks.startBenchmark()
+      await run()
+      InstrumentHooks.stopBenchmark()
+      InstrumentHooks.setExecutedBenchmark(process.pid, uri)
+    })()
+
+    console.log(
+      `[CodSpeed] ${InstrumentHooks.isInstrumented() ? 'Measured' : 'Checked'} ${uri}`
+    )
+  }
+
+  codspeed.teardownCore()
+}
+
 async function main() {
+  if (codspeed.getInstrumentMode() !== 'disabled') {
+    return measureWithCodSpeed()
+  }
+
   const session = new Session()
   session.connect()
 
@@ -74,11 +130,7 @@ async function main() {
       'p99'.padStart(12)
   )
 
-  for (const [name, render] of Object.entries(scenarios)) {
-    if (filters.length && !filters.some((filter) => name.includes(filter))) {
-      continue
-    }
-
+  for (const [name, render] of selected()) {
     const html = await render()
 
     await loop(render, WARMUP)

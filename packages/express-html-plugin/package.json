@@ -1,6 +1,6 @@
 {
   "name": "@kitajs/express-html-plugin",
-  "version": "5.0.0-next.1",
+  "version": "5.0.0-next.2",
   "description": "An Express middleware to add support for @kitajs/html",
   "homepage": "https://github.com/kitajs/html/tree/master/packages/express-html-plugin#readme",
   "bugs": "https://github.com/kitajs/html/issues",
@@ -21,16 +21,15 @@
     "!dist/*.tsbuildinfo"
   ],
   "scripts": {
-    "build": "tsgo -p tsconfig.build.json",
+    "build": "tsc -p tsconfig.build.json",
     "test": "vitest --coverage --typecheck --run",
-    "test-types": "tsgo --noEmit"
+    "test-types": "tsc --noEmit"
   },
   "devDependencies": {
     "@kitajs/html": "workspace:^",
     "@types/express": "catalog:",
     "@types/jsdom": "catalog:",
     "@types/node": "catalog:",
-    "@typescript/native-preview": "catalog:",
     "@vitest/coverage-v8": "catalog:",
     "express": "catalog:",
     "jsdom": "catalog:",

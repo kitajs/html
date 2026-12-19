@@ -36,7 +36,7 @@ Your editor must use the project's local TypeScript 6 installation. In VS Code, 
 
 The plugin works in editors that support TypeScript language service plugins, including VS
 Code, Neovim with `nvim-lspconfig`, and JetBrains IDEs. It does not load in editors
-running TypeScript 7 or `tsgo`.
+running TypeScript 7 or later.
 
 ## CLI usage
 

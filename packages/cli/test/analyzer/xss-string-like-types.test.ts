@@ -64,7 +64,7 @@ it('intrinsic string mapping type (Uppercase<string>) child is flagged', async (
 
 it('`unknown` typed child is flagged', async () => {
   // The @ts-ignore suppresses TS2322 (unknown is not assignable to Children) to isolate
-  // the plugin diagnostic. Transpile-only builds (esbuild/tsgo/babel) strip types
+  // the plugin diagnostic. Transpile-only builds (esbuild/swc/babel) strip types
   // without performing that check, so the plugin is the only safety net there.
   const diagnostics = await openWithDiagnostics /* tsx */ `
     export function Test() {

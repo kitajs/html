@@ -1,6 +1,6 @@
 {
   "name": "@kitajs/html",
-  "version": "5.0.0-next.4",
+  "version": "5.0.0-next.5",
   "description": "Fast and type safe HTML templates using TypeScript.",
   "homepage": "https://github.com/kitajs/html/tree/master/packages/html#readme",
   "bugs": "https://github.com/kitajs/html/issues",
@@ -35,17 +35,16 @@
     "!dist/*.tsbuildinfo"
   ],
   "scripts": {
-    "build": "tsgo -p tsconfig.build.json",
+    "build": "tsc -p tsconfig.build.json",
     "prepack": "node ./scripts/copy-skills.mjs",
     "test": "vitest --coverage --typecheck --run",
-    "test-types": "tsgo --noEmit"
+    "test-types": "tsc --noEmit"
   },
   "dependencies": {
-    "csstype": "3.2.3"
+    "csstype": "3.2.4"
   },
   "devDependencies": {
     "@types/node": "catalog:",
-    "@typescript/native-preview": "catalog:",
     "@vitest/coverage-v8": "catalog:",
     "c8": "catalog:",
     "jsdom": "catalog:",

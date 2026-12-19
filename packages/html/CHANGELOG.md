@@ -1,5 +1,13 @@
 # @kitajs/html
 
+## 5.0.0-next.5
+
+### Patch Changes
+
+- Compile with `tsc` from TypeScript 7.1 instead of the `@typescript/native-preview`
+  nightly. Update dependencies, including `csstype` 3.2.4 in `@kitajs/html` and the oclif
+  packages in `@kitajs/html-cli`.
+
 ## 5.0.0-next.4
 
 ### Minor Changes

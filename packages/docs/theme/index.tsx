@@ -20,10 +20,10 @@ function HomeLayout() {
         >
           <PackageManagerTabs
             command={{
-              npm: 'npm i @kitajs/html@next\nnpm i -D @kitajs/html-cli@next typescript@next',
-              yarn: 'yarn add @kitajs/html@next\nyarn add -D @kitajs/html-cli@next typescript@next',
-              pnpm: 'pnpm add @kitajs/html@next\npnpm add -D @kitajs/html-cli@next typescript@next',
-              bun: 'bun add @kitajs/html@next\nbun add -d @kitajs/html-cli@next typescript@next'
+              npm: 'npm i @kitajs/html@next\nnpm i -D @kitajs/html-cli@next typescript@rc',
+              yarn: 'yarn add @kitajs/html@next\nyarn add -D @kitajs/html-cli@next typescript@rc',
+              pnpm: 'pnpm add @kitajs/html@next\npnpm add -D @kitajs/html-cli@next typescript@rc',
+              bun: 'bun add @kitajs/html@next\nbun add -d @kitajs/html-cli@next typescript@rc'
             }}
           />
         </div>

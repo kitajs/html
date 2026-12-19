@@ -13,14 +13,14 @@ See [results.txt](./results.txt) for the latest `pnpm bench` output.
 ## Running
 
 ```sh
-pnpm bench    # RealWorldPage against other libraries
-pnpm stress   # Each Kita Html feature in isolation
+pnpm bench          # RealWorldPage against other libraries
+pnpm bench:stress   # Each Kita Html feature in isolation
 
 # cpu + heap profile of the RealWorldPage, defaults to KitaJs
 pnpm -F @kitajs/bench-html-runner profile [Runner]
 
 # cpu + heap profile of the stress scenarios matching the filters
-pnpm -F @kitajs/bench-html-stress stress --cpu-prof --heap-prof [...filters]
+pnpm -F @kitajs/bench-html-stress bench:stress --cpu-prof --heap-prof [...filters]
 ```
 
 Profiles are written to a `profiles/` directory inside the package and open in Chrome
@@ -79,18 +79,11 @@ long each scenario runs, the default is 2000.
 
 ## CodSpeed
 
-The same scenarios, plus `escapeHtml` on clean and dirty strings, run as vitest benchmarks
-in [`stress/bench`](./stress/bench). The
-[CodSpeed workflow](../.github/workflows/codspeed.yml) measures them in CPU simulation on
-every pull request and push to `next`, and comments on the pull request when a scenario
-gets slower. Results are at
+The [CodSpeed workflow](../.github/workflows/codspeed.yml) runs `pnpm bench:stress` in CPU
+simulation on every pull request and push to `next`, and comments on the pull request when
+a scenario gets slower. Under CodSpeed, each scenario renders once after a short warmup,
+because simulation counts instructions instead of measuring time. Results are at
 [app.codspeed.io/kitajs/html](https://app.codspeed.io/kitajs/html).
-
-```sh
-pnpm bench:codspeed
-```
-
-Outside CodSpeed, this prints vitest's own timings, which are as noisy as any local run.
 
 ## Versions
 

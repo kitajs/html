@@ -40,7 +40,7 @@ This is a pnpm monorepo with the following structure:
 - **Package Manager**: pnpm >= 10 (required via preinstall hook)
 - **JSX Transform**: react-jsx with jsxImportSource: @kitajs/html
 - **Module System**: CommonJS
-- **Build Tool**: tsgo (@typescript/native-preview)
+- **Build Tool**: tsc (7.1 Go port)
 - **Testing**: Vitest with @vitest/coverage-v8
 - **Formatting**: Prettier with @arthurfiorette/prettier-config
 - **Git Hooks**: Husky

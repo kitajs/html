@@ -21,12 +21,7 @@
       "dependsOn": ["^build"],
       "outputLogs": "full"
     },
-    "bench:codspeed": {
-      "cache": false,
-      "dependsOn": ["build"],
-      "outputLogs": "full"
-    },
-    "stress": {
+    "bench:stress": {
       "cache": false,
       "dependsOn": ["build"],
       "outputLogs": "full"

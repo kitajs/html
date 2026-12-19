@@ -4,10 +4,9 @@
   "private": true,
   "main": "dist/index.js",
   "scripts": {
-    "build": "tsgo"
+    "build": "tsc"
   },
   "dependencies": {
-    "@typescript/native-preview": "catalog:",
     "react": "catalog:",
     "tslib": "catalog:",
     "typescript": "catalog:"

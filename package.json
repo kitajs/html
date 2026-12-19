@@ -14,13 +14,12 @@
   "author": "Arthur Fiorette <kita@arthur.place>",
   "scripts": {
     "bench": "turbo run benchmark",
-    "bench:codspeed": "turbo run bench:codspeed --filter=@kitajs/bench-html-stress",
+    "bench:stress": "turbo run bench:stress",
     "build": "turbo run build --filter=\"./packages/*\"",
     "build-all": "turbo run build",
     "format": "prettier --write .",
     "preinstall": "npx only-allow pnpm",
     "prepare": "husky",
-    "stress": "turbo run stress",
     "test": "turbo run test",
     "test-types": "turbo run test-types"
   },
@@ -33,7 +32,7 @@
     "prettier-plugin-organize-imports": "^4.3.0",
     "prettier-plugin-packagejson": "^3.1.0",
     "self-ts-plugin": "link:packages/ts-html-plugin",
-    "turbo": "^2.11.11",
+    "turbo": "^2.11.16",
     "typescript": "catalog:ts6"
   },
   "packageManager": "pnpm@12.11.2",

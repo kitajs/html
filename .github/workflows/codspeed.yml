@@ -41,4 +41,4 @@ jobs:
         uses: CodSpeedHQ/action@v5
         with:
           mode: simulation
-          run: pnpm -F @kitajs/bench-html-stress bench:codspeed
+          run: pnpm -F @kitajs/bench-html-stress bench:stress

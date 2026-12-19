@@ -1,6 +1,6 @@
 {
   "name": "@kitajs/nitro-html-plugin",
-  "version": "5.0.0-next.0",
+  "version": "5.0.0-next.1",
   "description": "A Nitro module to add convention-based @kitajs/html pages",
   "homepage": "https://github.com/kitajs/html/tree/master/packages/nitro-html-plugin#readme",
   "bugs": "https://github.com/kitajs/html/issues",
@@ -30,9 +30,9 @@
     "!dist/*.tsbuildinfo"
   ],
   "scripts": {
-    "build": "tsgo -p tsconfig.build.json",
+    "build": "tsc -p tsconfig.build.json",
     "test": "vitest --coverage --typecheck --run",
-    "test-types": "tsgo --noEmit"
+    "test-types": "tsc --noEmit"
   },
   "dependencies": {
     "@kitajs/h3-html-plugin": "workspace:^",
@@ -41,7 +41,6 @@
   "devDependencies": {
     "@kitajs/html": "workspace:^",
     "@types/node": "catalog:",
-    "@typescript/native-preview": "catalog:",
     "@vitest/coverage-v8": "catalog:",
     "nitro": "catalog:",
     "rolldown": "catalog:",
