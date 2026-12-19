@@ -1,5 +1,11 @@
 # @kitajs/html
 
+## 5.0.0-next.6
+
+### Patch Changes
+
+- Update the bundled agent skill for the Kita Html v5 support in @elysia/html
+
 ## 5.0.0-next.5
 
 ### Patch Changes
