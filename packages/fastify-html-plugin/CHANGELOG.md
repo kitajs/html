@@ -1,5 +1,12 @@
 # @kitajs/fastify-html-plugin
 
+## 5.0.1
+
+### Patch Changes
+
+- Fix an empty response when an async root awaits before rendering a Suspense boundary and
+  the handler returns `reply.html()`
+
 ## 5.0.0
 
 ### Major Changes
