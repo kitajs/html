@@ -22,12 +22,16 @@ import readingTime from 'rspress-plugin-reading-time'
 import ts from 'typescript'
 import { remarkKitaPlugin } from './plugins/kita/remarkPlugin'
 
-/** Shared TypeDoc setup for compact, public-only API docs. */
-function configureTypeDoc(publicPath: string, tsconfig?: string) {
+/**
+ * Shared TypeDoc setup for compact, public-only API docs. `name` is the title of the
+ * generated index page, which is also how the page is listed in llms.txt.
+ */
+function configureTypeDoc(name: string, publicPath: string, tsconfig?: string) {
   return (app: Parameters<Exclude<PluginTypeDocOptions['setup'], undefined>>[0]) => {
     if (tsconfig) {
       app.options.setValue('tsconfig', tsconfig)
     }
+    app.options.setValue('name', name)
     app.options.setValue('excludeInternal', true)
     app.options.setValue('excludePrivate', true)
     app.options.setValue('excludeProtected', true)
@@ -105,27 +109,31 @@ export default defineConfig({
         path.join(__dirname, '../html/src/error-boundary.ts')
       ],
       outDir: 'api/html',
-      setup: configureTypeDoc('/api/html/', path.join(__dirname, 'tsconfig.typedoc.json'))
+      setup: configureTypeDoc(
+        '@kitajs/html',
+        '/api/html/',
+        path.join(__dirname, 'tsconfig.typedoc.json')
+      )
     }),
     namedTypeDoc('typedoc-fastify', {
       entryPoints: [path.join(__dirname, '../fastify-html-plugin/src/index.ts')],
       outDir: 'api/fastify',
-      setup: configureTypeDoc('/api/fastify/')
+      setup: configureTypeDoc('@kitajs/fastify-html-plugin', '/api/fastify/')
     }),
     namedTypeDoc('typedoc-express', {
       entryPoints: [path.join(__dirname, '../express-html-plugin/src/index.ts')],
       outDir: 'api/express',
-      setup: configureTypeDoc('/api/express/')
+      setup: configureTypeDoc('@kitajs/express-html-plugin', '/api/express/')
     }),
     namedTypeDoc('typedoc-h3', {
       entryPoints: [path.join(__dirname, '../h3-html-plugin/src/index.ts')],
       outDir: 'api/h3',
-      setup: configureTypeDoc('/api/h3/')
+      setup: configureTypeDoc('@kitajs/h3-html-plugin', '/api/h3/')
     }),
     namedTypeDoc('typedoc-nitro', {
       entryPoints: [path.join(__dirname, '../nitro-html-plugin/src/index.ts')],
       outDir: 'api/nitro',
-      setup: configureTypeDoc('/api/nitro/')
+      setup: configureTypeDoc('@kitajs/nitro-html-plugin', '/api/nitro/')
     }),
     pluginClientRedirects({
       redirects: [
@@ -225,7 +233,7 @@ export default defineConfig({
     },
     lastUpdated: true,
     editLink: {
-      docRepoBaseUrl: 'https://github.com/kitajs/html/tree/next/packages/docs/docs'
+      docRepoBaseUrl: 'https://github.com/kitajs/html/tree/master/packages/docs/docs'
     }
   },
 

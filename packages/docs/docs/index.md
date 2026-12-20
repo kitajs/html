@@ -7,11 +7,14 @@ description:
 titleSuffix: Server-side JSX runtime
 
 hero:
+  badge:
+    text: v5 is out. Migrate from v4
+    link: /guide/reference/migrating-from-v4
   name: Kita Html
   text: The fastest server-side JSX runtime
   tagline:
-    JSX that compiles to plain strings, not a virtual DOM. <br/> No diffing and no
-    serialization.
+    JSX that compiles to plain HTML strings. <br/> Twice as fast as React, with half the
+    memory.
   actions:
     - theme: brand
       text: Introduction
@@ -21,43 +24,36 @@ hero:
       link: /guide/getting-started
 
 features:
-  - title: Fast JSX runtime
+  - title: Fast, with half the memory
     details:
-      No virtual DOM means no object tree in memory. Rendering a 170 KiB page runs 2-3x
-      faster than React, Preact, and HonoJsx and allocates 40-50% less memory. The output
-      is identical.
+      Renders 2.3x faster than React and 1.6x faster than Preact, with no virtual DOM.
     icon: ⚡
 
-  - title: Compile-time XSS detection
+  - title: XSS caught before it ships
     details:
-      kita-html check uses the TypeScript 7.1 type checker to flag unsafe string
-      interpolations in CI and editor problem panels. The checks run at compile time and
-      add no runtime cost.
+      kita-html check finds unescaped strings with the TypeScript type checker and
+      annotates pull requests.
     icon: 🛡️
 
   - title: Async components and streaming
-    details:
-      Async children automatically make their parents async. Suspense streams HTML via
-      chunked transfer encoding, sending a fallback instantly and replacing it when the
-      promise resolves.
+    details: Components can be async. Suspense streams each part as its data resolves.
     icon: 🔄
 
-  - title: Built for HTML output
+  - title: Made for HTML responses
     details:
-      Kita Html is at its best when the result you need is HTML, like SSR pages,
-      HTMX-style apps, email templates, static HTML, and HTTP handlers that return strings
-      directly.
+      Server-rendered pages, HTMX partials, emails and static sites, with nothing to
+      hydrate.
     icon: 📦
 
-  - title: Full HTML type coverage
+  - title: Typed elements and attributes
     details:
-      JSX type definitions for HTML elements and attributes. HTMX, Alpine.js, and Hotwire
-      Turbo type extensions are included and opt-in via triple-slash directives.
+      Autocomplete and type checking, with opt-in types for HTMX, Alpine.js and Hotwire
+      Turbo.
     icon: 🎯
 
   - title: Works with any server
     details:
-      The output is a plain string. Kita Html integrates with Fastify, Express, Hono, Bun,
-      or any server that returns strings.
+      Any HTTP handler can send the string. Framework plugins add the doctype and Suspense
+      streaming.
     icon: 🔌
 ---

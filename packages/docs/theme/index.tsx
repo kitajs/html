@@ -1,11 +1,9 @@
 import {
   HomeHero as BasicHomeHero,
   HomeLayout as BasicHomeLayout,
-  Layout as BasicLayout,
   PackageManagerTabs,
   type HomeHeroProps
 } from '@rspress/core/theme-original'
-import { Banner } from './components/Banner.js'
 import HeroInteractive from './components/HeroInteractive.js'
 import './index.css'
 
@@ -20,10 +18,10 @@ function HomeLayout() {
         >
           <PackageManagerTabs
             command={{
-              npm: 'npm i @kitajs/html@next\nnpm i -D @kitajs/html-cli@next typescript@rc',
-              yarn: 'yarn add @kitajs/html@next\nyarn add -D @kitajs/html-cli@next typescript@rc',
-              pnpm: 'pnpm add @kitajs/html@next\npnpm add -D @kitajs/html-cli@next typescript@rc',
-              bun: 'bun add @kitajs/html@next\nbun add -d @kitajs/html-cli@next typescript@rc'
+              npm: 'npm i @kitajs/html\nnpm i -D @kitajs/html-cli typescript',
+              yarn: 'yarn add @kitajs/html\nyarn add -D @kitajs/html-cli typescript',
+              pnpm: 'pnpm add @kitajs/html\npnpm add -D @kitajs/html-cli typescript',
+              bun: 'bun add @kitajs/html\nbun add -d @kitajs/html-cli typescript'
             }}
           />
         </div>
@@ -37,16 +35,6 @@ const HomeHero = ({ image: _, ...otherProps }: HomeHeroProps) => {
   return <BasicHomeHero image={<HeroInteractive />} {...otherProps} />
 }
 
-// Global layout with dismissible pre-release banner
-function Layout() {
-  return (
-    <>
-      <Banner />
-      <BasicLayout />
-    </>
-  )
-}
-
 // Export customizations
 export * from '@rspress/core/theme-original'
-export { HomeHero, HomeLayout, Layout }
+export { HomeHero, HomeLayout }

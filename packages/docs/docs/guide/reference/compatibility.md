@@ -14,9 +14,8 @@ library has no native dependencies.
 
 ## TypeScript
 
-TypeScript 6.0 or later is required for full compatibility with the latest type
-definitions. TypeScript 7.1 or later is recommended, because XSS detection on TypeScript 7
-uses the API that ships with 7.1.
+TypeScript 7.1 or later is required. XSS detection uses the compiler API that first ships
+with 7.1.
 
 | TypeScript | XSS tooling                                                                                        |
 | ---------- | -------------------------------------------------------------------------------------------------- |
@@ -28,15 +27,17 @@ uses the API that ships with 7.1.
 
 ## Module system
 
-The packages emit CommonJS. ESM consumers can import them with `esModuleInterop` enabled
-in `tsconfig.json`.
+`@kitajs/html`, the Fastify plugin and the Express plugin emit CommonJS. ESM consumers can
+import them with `esModuleInterop` enabled in `tsconfig.json`. The H3 plugin, the Nitro
+plugin and `@kitajs/html-cli` are ESM only.
 
 ## Frameworks
 
-Official [framework integrations](/integrations/overview) exist for Fastify (4.x and 5.x)
-and Express (4.x and 5.x). Elysia 2 supports Kita Html through `@elysia/html`. Kita Html
-also works with any framework that accepts strings: Hono, Bun's built-in server, AdonisJS,
-and others. Send the string or stream directly in the response body.
+Official [framework integrations](/integrations/overview) exist for Fastify (4.x and 5.x),
+Express (4.x and 5.x), H3 (2.x) and Nitro (3.x). Elysia 2 supports Kita Html through
+`@elysia/html`. Kita Html also works with any framework that accepts strings: Hono, Bun's
+built-in server, AdonisJS, and others. Send the string or stream directly in the response
+body.
 
 ## Browsers
 

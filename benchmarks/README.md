@@ -89,10 +89,10 @@ because simulation counts instructions instead of measuring time. Results are at
 
 ```json
 {
-  "hono": "4.12.18",
+  "hono": "5.0.3",
   "mitata": "1.0.34",
-  "preact": "10.28.2",
-  "preact-render-to-string": "6.6.6",
-  "react-dom": "19.2.8"
+  "preact": "11.3.0",
+  "preact-render-to-string": "6.8.4",
+  "react-dom": "19.3.1"
 }
 ```

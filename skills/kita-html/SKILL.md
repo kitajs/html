@@ -1,7 +1,7 @@
 ---
 name: kita-html
 description: |
-  Write and edit `.tsx` or `.jsx` for Kita Html instead of React. Use this whenever the user mentions Kita, KitaJS, `@kitajs/html`, `safe` attributes, `kita-html check`, `xss-scan`, `reply.html()`, `res.html()`, `event.html()`, `defineKitaHandler`, Nitro `server/pages`, Suspense `rid`, async components that return HTML strings, or asks for JSX in a server-rendered templating context where JSX compiles to strings rather than a virtual DOM. Also use it when the project contains Kita config such as `jsxImportSource: "@kitajs/html"`, `@kitajs/html-cli` or `@kitajs/ts-html-plugin`, even if the user only says "TSX" or "JSX".
+  Write and edit `.tsx` or `.jsx` for Kita Html instead of React. Use this whenever the user mentions Kita, KitaJS, `@kitajs/html`, `safe` attributes, `kita-html check`, `xss-scan`, `reply.html()`, `res.html()`, `event.html()`, `defineKitaHandler`, Nitro `server/pages`, Suspense `rid`, async components that return HTML strings, or asks for JSX in a server-rendered templating context where JSX compiles to strings rather than a virtual DOM. Also use it when the project contains Kita config such as `jsxImportSource: "@kitajs/html"`, `@kitajs/html-cli` or `@kitajs/ts-html-plugin`, even if the user only says "TSX" or "JSX". Also use it to migrate a project from Kita Html v4 to v5, including replacing `@kitajs/ts-html-plugin` and `xss-scan` with `kita-html check`, moving to TypeScript 7.1, and fixing `SUSPENSE_ROOT` or `@kitajs/html/register` usages.
 compatibility:
   Works best when the agent can read local project files and bundled examples/references.
 license: MIT
@@ -67,6 +67,31 @@ If the user asks for `.tsx` or `.jsx` in a Kita project, write Kita code.
 Read `references/core-rules.md` for the behavior checklist. Read
 `references/xss-and-tooling.md` before writing code that renders user-controlled strings.
 Read `references/integrations.md` before writing framework-specific routes.
+
+## Migrating from v4
+
+A project is on v4 when `package.json` has `@kitajs/html` 4.x, lists
+`@kitajs/ts-html-plugin`, runs `xss-scan`, or has the plugin in the `plugins` entry of
+`tsconfig.json`.
+
+When the user asks to upgrade, or when you are about to add v5-only APIs such as
+`AutoSuspense`, `kita-html check` or the Express, H3 and Nitro adapters to a v4 project,
+read `references/migrating-from-v4.md` first and follow it in order. It lists every
+breaking change with a search pattern and the replacement.
+
+Do the whole migration in one change:
+
+1. Upgrade every `@kitajs/*` package together, plus `typescript` to 7.1 or later.
+2. Replace `@kitajs/ts-html-plugin` and `xss-scan` with `@kitajs/html-cli` and
+   `kita-html check`.
+3. Fix removed imports and exports.
+4. Fix the new `kita-html check` findings at their source.
+5. Review the runtime changes that compile without errors: function attribute values,
+   `style` object keys and streamed Suspense markup.
+6. Finish with `tsc --noEmit`, `kita-html check` and the project's tests.
+
+Do not mix v4 and v5 packages, and do not silence new findings with renamed variables or
+casts.
 
 ## Output expectations
 

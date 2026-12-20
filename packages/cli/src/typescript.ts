@@ -5,8 +5,8 @@ import { pathToFileURL } from 'node:url'
 
 /**
  * The TypeScript 7.1+ API modules used by the CLI. Every runtime import from
- * `typescript/*` goes through {@link loadTypeScript}, so API changes before 7.1 stable
- * stay in this file.
+ * `typescript/*` goes through {@link loadTypeScript}, so API changes between TypeScript
+ * releases stay in this file.
  */
 export interface TypeScript {
   version: string
