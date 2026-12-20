@@ -195,7 +195,8 @@ declare global {
       src?: undefined | string
       autobuffer?: undefined | string
       autoplay?: undefined | boolean
-      preload?: boolean | AnyString | 'mousedown' | 'mouseover' | 'preload:init'
+      // No `undefined`, to stay assignable to the `preload` that the htmx types add to HtmlTag
+      preload?: boolean | 'none' | 'metadata' | 'auto' | AnyString
       muted?: undefined | boolean
       loop?: undefined | boolean
       controls?: undefined | string
@@ -612,6 +613,8 @@ declare global {
       poster?: undefined | string
       autobuffer?: undefined | string
       autoplay?: undefined | boolean
+      // No `undefined`, to stay assignable to the `preload` that the htmx types add to HtmlTag
+      preload?: boolean | 'none' | 'metadata' | 'auto' | AnyString
       loop?: undefined | boolean
       muted?: undefined | boolean
       controls?: undefined | boolean

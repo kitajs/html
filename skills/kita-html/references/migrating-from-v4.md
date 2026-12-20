@@ -19,7 +19,7 @@ If this file and the docs disagree, trust the docs.
 | -------------- | --------------------------------------- | ---------------------------------------------- |
 | TypeScript     | 5.9                                     | 7.1 or later                                   |
 | XSS tooling    | `@kitajs/ts-html-plugin` and `xss-scan` | `@kitajs/html-cli` and `kita-html check`       |
-| Node.js        | not declared                            | 22 or later for `@kitajs/html-cli`             |
+| Node.js        | not declared                            | 20.13 or later, 22 for `@kitajs/html-cli`      |
 | Package layout | hand-written files at the package root  | compiled to `dist/`, reachable through exports |
 | Adapters       | Fastify                                 | Fastify, Express, H3, Nitro                    |
 
