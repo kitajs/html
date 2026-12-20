@@ -1,0 +1,112 @@
+---
+description:
+  Upgrade a Kita Html v4 project to v5, with the agent skill or by hand. Covers TypeScript
+  7.1, kita-html check, removed imports, and runtime behavior changes.
+---
+
+import { PackageManagerTabs } from '@rspress/core/theme'
+
+# Migrating from v4
+
+Version 5 requires TypeScript 7.1 or later, replaces `@kitajs/ts-html-plugin` with
+`kita-html check`, and publishes compiled files behind an exports map. Upgrade every
+`@kitajs/*` package in the same change, because the v5 adapters do not work with
+`@kitajs/html` 4.
+
+## With a coding agent
+
+The `kita-html` skill carries the complete migration reference. It lists every breaking
+change with a search pattern and its replacement, so an agent can apply the migration and
+verify it.
+
+<PackageManagerTabs command="skills add kitajs/html --skill kita-html" dlx />
+
+Then prompt the agent:
+
+```text
+Migrate this project from Kita Html v4 to v5. Follow the migration reference of the
+kita-html skill in order, then run tsc and kita-html check and fix what they report.
+```
+
+The same reference is readable as
+[migrating-from-v4.md](https://github.com/kitajs/html/blob/master/skills/kita-html/references/migrating-from-v4.md)
+when you migrate by hand and need a case this page does not cover.
+
+## By hand
+
+1. Replace the packages. Add the adapter you use, such as
+   `@kitajs/fastify-html-plugin@^5`, to the first install command.
+
+   <PackageManagerTabs
+     command={{
+       npm: 'npm rm @kitajs/ts-html-plugin\nnpm i @kitajs/html@^5\nnpm i -D @kitajs/html-cli@^5 typescript@^7.1',
+       yarn: 'yarn remove @kitajs/ts-html-plugin\nyarn add @kitajs/html@^5\nyarn add -D @kitajs/html-cli@^5 typescript@^7.1',
+       pnpm: 'pnpm rm @kitajs/ts-html-plugin\npnpm add @kitajs/html@^5\npnpm add -D @kitajs/html-cli@^5 typescript@^7.1',
+       bun: 'bun rm @kitajs/ts-html-plugin\nbun add @kitajs/html@^5\nbun add -d @kitajs/html-cli@^5 typescript@^7.1'
+     }}
+   />
+
+2. In `tsconfig.json`, remove the `plugins` entry and any `"moduleResolution": "node"`.
+   TypeScript 7 loads no editor plugins and rejects that resolution mode. Keep `jsx` and
+   `jsxImportSource` as they are.
+
+3. Replace `xss-scan` with `kita-html check` in scripts and CI. The exit codes are the
+   same, `--simplified` becomes `--format tsc`, and the diagnostic codes `K601` to `K604`
+   are now `TS88601` to `TS88604`. [`kita-html check`](../xss/cli-scanner.mdx) shows how
+   to list findings in the editor.
+
+4. Fix the imports in the table below.
+
+5. Run `npx tsc --noEmit` and `npx kita-html check`, then your tests.
+
+| v4                                                   | v5                                                              |
+| ---------------------------------------------------- | --------------------------------------------------------------- |
+| `import '@kitajs/html/register'`                     | Removed. Use `jsxImportSource`, or import `Html` in each file   |
+| `/// <reference types="@kitajs/html/htmx.d.ts" />`   | `/// <reference types="@kitajs/html/htmx" />`                   |
+| `import '@kitajs/html/htmx'`                         | Removed. Use the `reference` directive above                    |
+| `@kitajs/html/suspense.js` and other `.js` paths     | The same path without the extension                             |
+| `isUpper`, `toKebabCase`                             | Removed                                                         |
+| `SUSPENSE_ROOT`                                      | `import { SuspenseRoot } from '@kitajs/html/suspense'`          |
+| `import kitaHtml from '@kitajs/fastify-html-plugin'` | `import { fastifyKitaHtml } from '@kitajs/fastify-html-plugin'` |
+
+The `.d.ts` rule applies to `alpine`, `hotwire-turbo` and `all-types` too.
+
+## New XSS findings
+
+The detection rules are stricter, so `kita-html check` reports code that `xss-scan`
+accepted. Fix each finding with the [`safe` attribute](../xss/safe-attribute.md) or
+`escapeHtml()`.
+
+| Now reported                             | Example                                  |
+| ---------------------------------------- | ---------------------------------------- |
+| Names that start with `safe` or `escape` | `{safetyRating}`, `{escapedName}`        |
+| Casts to a literal other than `'safe'`   | `{value as 'foo'}`                       |
+| `unknown` values and generic parameters  | `<T extends string>(t: T) => <p>{t}</p>` |
+| Template literal types                   | `` `id-${string}` ``                     |
+| The true branch of a ternary             | `{cond ? userInput : 'none'}`            |
+| Self-closing JSX inside a `safe` element | `<div safe><Card /></div>`               |
+
+A variable named `safe` or `safeName` is still accepted, and so is `as 'safe'`.
+
+## Behavior changes
+
+These compile without errors and change the output, or throw at runtime.
+
+| Area                | v4                                              | v5                                    |
+| ------------------- | ----------------------------------------------- | ------------------------------------- |
+| Function attributes | `onclick={() => save()}` rendered the source    | Throws. Write `onclick="save()"`      |
+| Custom properties   | `'--mainColor'` rendered `--main-color`         | Rendered as written, `--mainColor`    |
+| Vendor style keys   | `WebkitTransition` rendered `Webkit-transition` | `-webkit-transition`                  |
+| Fragments           | `<Fragment safe>` did not escape                | Escapes its children                  |
+| Suspense ids        | `B:1`, `N:1`, `S:1`                             | `B:<rid>:1`, `N:<rid>:1`, `S:<rid>:1` |
+| Suspense script     | `<script id="kita-html-suspense">`              | `<script>`, with a new CSP hash       |
+| Request id `0`      | Rejected                                        | Accepted as a valid `rid`             |
+
+Suspense ids now contain the request id, so update HTML snapshots and select fallbacks
+with `[data-sf]` instead of an id. Never use a secret as the `rid`. A Content Security
+Policy that allows the inline Suspense script by hash needs
+`sha256-MeGKmmhm3w/aAqWfBt87WfV7VcUeMzKM4qjnlq2MRbQ=`.
+
+`Suspense` still requires `rid`. The new
+[`AutoSuspense`](../async/using-suspense.md#automatic-request-id-propagation) reads it
+from the framework adapter instead.

@@ -32,7 +32,11 @@ Do not assume:
 
 - Arrays are concatenated with no separator.
 - `class` accepts arrays such as `['card', isActive && 'active', size]`.
-- `style` accepts a string or an object. Object keys become kebab-case CSS.
+- `style` accepts a string or an object. Object keys become kebab-case CSS, vendor keys
+  such as `WebkitTransition` become `-webkit-transition`, and custom properties such as
+  `'--main-color'` keep their exact name.
+- Attribute values must not be functions. `onclick={() => save()}` throws; write
+  `onclick="save()"`.
 - Use `<tag of="my-element">` when the tag name is dynamic or would be read as a
   component, such as a capitalized name.
 - `bigint` renders as text.

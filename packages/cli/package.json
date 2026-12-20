@@ -69,7 +69,7 @@
   },
   "peerDependencies": {
     "@kitajs/html": "workspace:^",
-    "typescript": "^7.1.0-0"
+    "typescript": "^7.1.0"
   },
   "engines": {
     "node": ">=22"

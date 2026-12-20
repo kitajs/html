@@ -1,1 +1,7 @@
-["benchmarks", "compatibility", "migrating-from-html", "additional-config"]
+[
+  "benchmarks",
+  "compatibility",
+  "migrating-from-v4",
+  "migrating-from-html",
+  "additional-config"
+]

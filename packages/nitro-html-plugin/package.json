@@ -51,7 +51,7 @@
   "peerDependencies": {
     "@kitajs/html": "workspace:^",
     "@kitajs/html-cli": "workspace:^",
-    "nitro": "3.0.261103-rc || ^3.0.0"
+    "nitro": "3.0.261103-rc || 3.0.261211-rc || ^3.0.0"
   },
   "peerDependenciesMeta": {
     "@kitajs/html-cli": {

@@ -23,6 +23,7 @@ any bundled summary when the two disagree.
 - H3 integration: `https://html.kitajs.org/integrations/frameworks/h3.md`
 - Nitro integration: `https://html.kitajs.org/integrations/frameworks/nitro.md`
 - Elysia integration: `https://html.kitajs.org/integrations/frameworks/elysia.md`
+- Migrating from v4: `https://html.kitajs.org/guide/reference/migrating-from-v4.md`
 
 ## LLM-ready endpoints
 
