@@ -157,3 +157,4 @@ entries. Use `dir-section-header` instead.
 - `theme/index.tsx` - Custom layout with package manager tabs
 - `theme/index.css` - Brand colors (#bd695e, #ad4336, #e4c8c5)
 - `theme/components/HeroInteractive.tsx` - VSCode mockup hero component
+- `plugins/og/` - Open Graph image per page, rendered from `template.svg` into `dist/og/`
