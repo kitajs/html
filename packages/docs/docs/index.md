@@ -26,36 +26,37 @@ hero:
 features:
   - title: Fast, with half the memory
     details:
-      JSX compiles to string concatenation, so no element tree is allocated. A 200 KiB
-      page renders 1.6x faster than Preact and over 2x faster than React and HonoJsx, with
-      half the memory.
+      JSX compiles to string concatenation, so no element tree is built. A 200 KiB page
+      renders 2.3x faster than React and 1.6x faster than Preact, using half the memory.
     icon: ⚡
 
-  - title: Compile-time XSS detection
+  - title: XSS caught before it ships
     details:
-      kita-html check uses the TypeScript 7.1 type checker to find unescaped strings in
-      your JSX. It fails CI and lists every finding in the editor's problem panel.
+      kita-html check uses the TypeScript type checker to find strings rendered without
+      escaping. In GitHub Actions, each finding is annotated on the pull request.
     icon: 🛡️
 
   - title: Async components and streaming
     details:
-      Components can be async functions. Suspense sends a fallback first and streams the
-      content when its promise resolves.
+      A component can be an async function. Suspense sends the page with fallbacks first,
+      then streams each part in as its data resolves.
     icon: 🔄
 
-  - title: Built for HTML output
-    details: Made for server-rendered pages, HTMX apps, email templates and static sites.
+  - title: Made for HTML responses
+    details:
+      Server-rendered pages, HTMX partials, emails and static sites. Components are
+      functions that return strings, with no hooks and nothing to hydrate.
     icon: 📦
 
-  - title: Full HTML type coverage
+  - title: Typed elements and attributes
     details:
-      Every HTML element and attribute is typed. HTMX, Alpine.js and Hotwire Turbo types
-      ship in the package and load with a triple-slash directive.
+      Elements and attributes are type checked and autocompleted. Opt-in types for HTMX,
+      Alpine.js and Hotwire Turbo ship in the package.
     icon: 🎯
 
   - title: Works with any server
     details:
-      The output is a string, so any server can send it. Official plugins cover Fastify,
-      Express, H3 and Nitro.
+      The result is a string that any HTTP handler can send. Framework plugins set the
+      content type, add the doctype and stream Suspense.
     icon: 🔌
 ---
