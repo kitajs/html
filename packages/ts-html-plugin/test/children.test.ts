@@ -50,3 +50,27 @@ it('Ensure PropsWithChildren works as normal', async () => {
 
   expect(diagnostics.body).toEqual([])
 })
+
+it('Allows Html.Children typed values that are not named children', async () => {
+  await using server = new TSLangServer(__dirname)
+
+  const diagnostics = await server.openWithDiagnostics /* tsx */ `
+    import type { Children } from '@kitajs/html';
+
+    declare const content: Html.Children;
+    declare const named: Children;
+
+    export function Slot(props: { header: Html.Children }) {
+      return <div>{props.header}</div>;
+    }
+
+    export default (
+      <div>
+        {content}
+        {named}
+      </div>
+    );
+`
+
+  expect(diagnostics.body).toEqual([])
+})

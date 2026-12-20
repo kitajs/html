@@ -55,6 +55,6 @@
     "vitest": "catalog:"
   },
   "engines": {
-    "node": ">=12.17"
+    "node": ">=20.13"
   }
 }
