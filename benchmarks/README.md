@@ -80,9 +80,9 @@ long each scenario runs, the default is 2000.
 ## CodSpeed
 
 The [CodSpeed workflow](../.github/workflows/codspeed.yml) runs `pnpm bench:stress` in CPU
-simulation on every pull request and push to `next`, and comments on the pull request when
-a scenario gets slower. Under CodSpeed, each scenario renders once after a short warmup,
-because simulation counts instructions instead of measuring time. Results are at
+simulation on every pull request and push to `master`, and comments on the pull request
+when a scenario gets slower. Under CodSpeed, each scenario renders once after a short
+warmup, because simulation counts instructions instead of measuring time. Results are at
 [app.codspeed.io/kitajs/html](https://app.codspeed.io/kitajs/html).
 
 ## Versions

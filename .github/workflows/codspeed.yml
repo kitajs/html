@@ -3,7 +3,6 @@ name: CodSpeed
 on:
   push:
     branches:
-      - next
       - master
   pull_request:
   # Allows CodSpeed to trigger backtest performance analysis to generate initial data
