@@ -17,10 +17,10 @@ import {
 import path from 'node:path'
 import { pluginOpenGraph } from 'rsbuild-plugin-open-graph'
 import pluginFileTree from 'rspress-plugin-file-tree'
-import pluginOg from 'rspress-plugin-og'
 import readingTime from 'rspress-plugin-reading-time'
 import ts from 'typescript'
 import { remarkKitaPlugin } from './plugins/kita/remarkPlugin'
+import { pluginOgImages } from './plugins/og'
 
 /**
  * Shared TypeDoc setup for compact, public-only API docs. `name` is the title of the
@@ -98,9 +98,7 @@ export default defineConfig({
       siteUrl: DOCS_URL
     }),
     pluginFileTree(),
-    pluginOg({
-      domain: DOCS_URL
-    }),
+    pluginOgImages(DOCS_URL),
     namedTypeDoc('typedoc-html', {
       entryPoints: [
         path.join(__dirname, '../html/src/index.ts'),
