@@ -1,3 +1,79 @@
 packages:
-  - 'packages/*'
-  - 'benchmarks/*'
+  - packages/*
+  - benchmarks/*
+  - examples/*
+
+# Fails if trusted package stops being trusted
+trustPolicy: no-downgrade
+# Ignores trust policies for packages older than a week
+trustPolicyIgnoreAfter: 10080
+# Minimum of 1 day before released packages can be installed
+minimumReleaseAge: 1440
+# no git/tarball dependencies, only from trusted registry
+blockExoticSubdeps: true
+# Cross-platform package.json scripts (CI runs on Windows)
+shellEmulator: true
+
+allowBuilds:
+  '@parcel/watcher': false
+  esbuild: true
+  core-js: false
+  sharp: false
+
+versioning:
+  changelog:
+    storage: repository
+  # Exact names only, globs are not supported here
+  ignore:
+    - '@kitajs/bench-html-honojsx'
+    - '@kitajs/bench-html-kitajs'
+    - '@kitajs/bench-html-preact'
+    - '@kitajs/bench-html-react'
+    - '@kitajs/bench-html-reactjsx'
+    - '@kitajs/bench-html-runner'
+    - '@kitajs/bench-html-stress'
+    - '@kitajs/docs-html'
+    - '@kitajs/example-fastify-htmx'
+    - '@kitajs/example-h3-signal-room'
+    - '@kitajs/example-http-server'
+    - '@kitajs/example-nitro-night-atlas'
+  # Prerelease line for v5, graduate with `pnpm lane main --filter <pkg>`
+  lanes:
+    '@kitajs/express-html-plugin': next
+    '@kitajs/fastify-html-plugin': next
+    '@kitajs/h3-html-plugin': next
+    '@kitajs/html-cli': next
+    '@kitajs/html': next
+    '@kitajs/nitro-html-plugin': next
+    '@kitajs/ts-html-plugin': next
+
+catalog:
+  '@types/express': ^5.0.6
+  '@fastify/formbody': ^9.0.2
+  '@types/jsdom': ^30.0.0
+  '@types/node': ^26.6.12
+  '@types/react': ^19.3.4
+  '@types/react-dom': ^19.3.0
+  '@vitest/coverage-v8': ^5.1.2
+  c8: ^12.0.0
+  express: ^5.3.0
+  fastify: ^5.12.10
+  fastify-plugin: ^6.0.1
+  h3: ^2.1.1
+  jsdom: ^31.3.0
+  nitro: ^3.0.261211-rc
+  prettier: ^3.10.3
+  react: ^19.3.1
+  react-dom: ^19.3.1
+  rolldown: ^1.5.1
+  tslib: ^2.9.1
+  tinyglobby: ^0.2.17
+  tsx: ^4.23.16
+  typescript: ^7.1.1-rc
+  vitest: ^5.1.2
+
+catalogs:
+  # Only for code that needs the TypeScript 6 JavaScript API, which TypeScript 7 removed:
+  # ts-html-plugin, the docs site (twoslash, typedoc) and the root (prettier organize imports)
+  ts6:
+    typescript: ^6.0.3

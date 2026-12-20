@@ -7,11 +7,11 @@
     "build": "tsc"
   },
   "dependencies": {
-    "hono": "^4.11.10",
-    "tslib": "^2.8.1",
-    "typescript": "^5.9.2"
+    "hono": "^5.0.3",
+    "tslib": "catalog:",
+    "typescript": "catalog:"
   },
   "devDependencies": {
-    "@types/node": "^22.13.13"
+    "@types/node": "catalog:"
   }
 }
