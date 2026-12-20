@@ -30,6 +30,8 @@
   /* Hero gradient - vibrant terracotta with better contrast */
   --rp-home-hero-name-background: linear-gradient(120deg, #9d3329 30%, #e4857a 100%);
   --rp-home-hero-title-bg: linear-gradient(120deg, #9d3329 30%, #e4857a 100%);
+  /* Darker end stop than the title, to keep white button text readable */
+  --rp-home-hero-button-bg: linear-gradient(120deg, #9d3329 0%, #bd5548 100%);
 
   /* Light mode background */
   --rp-home-background-bg:
@@ -56,24 +58,70 @@ html.dark {
     radial-gradient(122.65% 88.24% at 0% 0%, #5d2e28 0%, #12121200 100%), #121212;
 }
 
-/* Rspress sizes hero buttons with min-width only, so longer labels touch the border */
-.rp-home-hero__action.rp-button--big {
-  padding: 0 24px;
+/* Secondary hero button and badge: Rspress paints them with its blue-gray surface colors */
+.rp-home-hero .rp-home-hero__action.rp-button--alt {
+  background: color-mix(in srgb, var(--rp-c-brand) 10%, transparent);
+  border-color: color-mix(in srgb, var(--rp-c-brand) 45%, transparent);
 }
 
-/* Hero badge animation */
-:global(.rp-home-hero__badge)::before {
-  animation: breathe 3s ease-in-out infinite reverse;
+.rp-home-hero .rp-home-hero__action.rp-button--alt:hover {
+  background: color-mix(in srgb, var(--rp-c-brand) 20%, transparent);
+  border-color: var(--rp-c-brand);
 }
 
-@keyframes breathe {
-  0%,
-  100% {
-    opacity: 0.3;
-    transform: scale(0.8);
+.rp-home-hero .rp-home-hero__badge {
+  gap: 10px;
+  padding: 0.375rem 0.875rem 0.375rem 0.75rem;
+  background: color-mix(in srgb, var(--rp-c-brand) 14%, transparent);
+  border-color: color-mix(in srgb, var(--rp-c-brand) 45%, transparent);
+  color: var(--rp-c-text-1);
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+
+.rp-home-hero .rp-home-hero__badge:hover {
+  background: color-mix(in srgb, var(--rp-c-brand) 22%, transparent);
+  border-color: var(--rp-c-brand);
+}
+
+.rp-home-hero .rp-home-hero__badge::before {
+  margin-right: 0;
+  background: #e4857a;
+  animation: badge-pulse 2.4s ease-out infinite;
+}
+
+/* Chevron, since nothing else marks the badge as a link */
+.rp-home-hero .rp-home-hero__badge::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-top: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+  opacity: 0.6;
+  transform: rotate(45deg);
+  transition:
+    transform 0.2s,
+    opacity 0.2s;
+}
+
+.rp-home-hero .rp-home-hero__badge:hover::after {
+  opacity: 1;
+  transform: translateX(2px) rotate(45deg);
+}
+
+@keyframes badge-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(228, 133, 122, 0.55);
   }
-  50% {
-    opacity: 0.8;
-    transform: scale(1.2);
+  70%,
+  100% {
+    box-shadow: 0 0 0 7px rgba(228, 133, 122, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rp-home-hero .rp-home-hero__badge::before {
+    animation: none;
   }
 }

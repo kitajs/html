@@ -7,6 +7,9 @@ description:
 titleSuffix: Server-side JSX runtime
 
 hero:
+  badge:
+    text: v5 is out. Migrate from v4
+    link: /guide/reference/migrating-from-v4
   name: Kita Html
   text: The fastest server-side JSX runtime
   tagline:
@@ -19,9 +22,6 @@ hero:
     - theme: alt
       text: Quick start
       link: /guide/getting-started
-    - theme: alt
-      text: v5 is out · Migrate from v4
-      link: /guide/reference/migrating-from-v4
 
 features:
   - title: Fast, with half the memory
