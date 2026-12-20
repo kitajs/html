@@ -33,8 +33,9 @@ async function handleAsyncHtml(
   const requestData = SuspenseRoot.requests.get(reply.request.id)
 
   if (requestData === undefined) {
-    handleSyncHtml(await promise, reply)
-    return
+    // Returning the reply keeps this promise pending until the response ends. Otherwise
+    // Fastify sends an empty body when the resolved root is streamed.
+    return handleSyncHtml(await promise, reply)
   }
 
   const template = promise.then(function prepareResolvedHtml(htmlStr) {

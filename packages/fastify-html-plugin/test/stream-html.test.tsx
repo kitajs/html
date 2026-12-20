@@ -122,6 +122,28 @@ describe('Suspense', () => {
     expect(res.body).toContain('loaded')
   })
 
+  test('streams a boundary rendered after the root awaits', async () => {
+    await using app = fastify()
+    app.register(fastifyKitaHtml)
+
+    async function Page({ rid }: { rid: string }) {
+      await setTimeout(1)
+
+      return (
+        <Suspense rid={rid} fallback="loading">
+          <SleepForMs ms={1}>loaded</SleepForMs>
+        </Suspense>
+      )
+    }
+
+    app.get('/', (req, res) => res.html(<Page rid={req.id} />))
+
+    const res = await app.inject({ method: 'GET', url: '/' })
+
+    expect(res.body.indexOf('data-sf')).toBeLessThan(res.body.indexOf('data-sr'))
+    expect(res.body).toContain('loaded')
+  })
+
   test('cleans suspense state when the client disconnects', async () => {
     await using app = fastify()
     app.register(fastifyKitaHtml)
