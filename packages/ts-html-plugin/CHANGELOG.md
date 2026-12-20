@@ -1,5 +1,49 @@
 # @kitajs/ts-html-plugin
 
+## 5.0.0
+
+### Major Changes
+
+- Deprecate the package. It requires TypeScript 6 and Node.js 20.12 or later, and does not
+  run on TypeScript 7. Move to TypeScript 7.1 and `kita-html check` from
+  `@kitajs/html-cli` with the
+  [migration guide](https://html.kitajs.org/guide/reference/migrating-from-v4).
+
+  - Diagnostic codes changed from `K601`-`K604` to `TS88601`-`TS88604`, with new messages.
+  - `xss-scan` prints a deprecation warning on every run. On TypeScript 7 it exits with a
+    pointer to `kita-html check`.
+  - The peer dependencies are `typescript@^6` and `@kitajs/html@^5`.
+
+- Stricter XSS detection. Code that 4.x accepted can be reported after upgrading.
+
+  Now reported as TS88601:
+
+  - Names that only start with `safe` or `escape`, such as `safetyRating`, `escapedName`
+    and `escapeRoom()`. `safe` and `safeName` still suppress, and so do `escapeHtml()`,
+    `escape()` and the `` e`...` `` tag.
+  - Casts to a string literal other than `'safe'`.
+  - `unknown` values, type parameters, template literal types, intrinsic string mappings
+    such as `Uppercase<string>` and unresolved conditional types.
+  - The true branch of a ternary, which 4.x never checked.
+  - Arrays inside recursive type aliases.
+
+  Now reported as TS88602: self-closing components and fragments inside an element with
+  `safe`, as in `<div safe><UserBadge /></div>`.
+
+  No longer reported: the left side of `str && <b>text</b>`, and `children` typed as
+  `JSX.Element`.
+
+- Move to TypeScript 7. `@kitajs/html` and the framework plugins require TypeScript 7.1 or
+  later and are compiled with it. TypeScript 7 loads no language service plugins, so XSS
+  detection moved to `kita-html check` from `@kitajs/html-cli`. `@kitajs/ts-html-plugin`
+  stays on TypeScript 6 and is deprecated.
+
+### Patch Changes
+
+- Fix `xss-scan` dropping findings that share a position with a finding in another file,
+  and truncating large reports when its output is piped. Replace Chalk and Yargs with
+  Node.js built-ins.
+
 ## 5.0.0-next.4
 
 ### Patch Changes

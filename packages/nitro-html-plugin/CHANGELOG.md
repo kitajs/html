@@ -1,5 +1,13 @@
 # @kitajs/nitro-html-plugin
 
+## 5.0.0
+
+### Major Changes
+
+- Add the Nitro v3 module. `nitroKitaHtml()` registers the files in `server/pages` as lazy
+  GET and HEAD routes, and a root catch-all page as the Nitro renderer. Pages stream
+  Suspense boundaries. The package is ESM only.
+
 ## 5.0.0-next.1
 
 ### Patch Changes
