@@ -1,5 +1,12 @@
 # @kitajs/ts-html-plugin
 
+## 5.0.1
+
+### Patch Changes
+
+- Stop reporting TS88601 for values typed `Html.Children` that are not named `children`.
+  The check looked for the type at its `@kitajs/html` 4 path.
+
 ## 5.0.0
 
 ### Major Changes

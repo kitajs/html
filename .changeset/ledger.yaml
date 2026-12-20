@@ -42,6 +42,10 @@
   intents:
     - lucky-tigers-sip
     - mighty-clocks-repeat
+'@kitajs/fastify-html-plugin@5.0.1':
+  dir: packages/fastify-html-plugin
+  intents:
+    - large-moose-compete
 '@kitajs/h3-html-plugin@5.0.0':
   dir: packages/h3-html-plugin
   intents:
@@ -119,6 +123,10 @@
   dir: packages/html
   intents:
     - mighty-clocks-repeat
+'@kitajs/html@5.0.1':
+  dir: packages/html
+  intents:
+    - clean-taxis-perform
 '@kitajs/nitro-html-plugin@5.0.0':
   dir: packages/nitro-html-plugin
   intents:
@@ -161,3 +169,7 @@
   intents:
     - lucky-tigers-sip
     - mighty-clocks-repeat
+'@kitajs/ts-html-plugin@5.0.1':
+  dir: packages/ts-html-plugin
+  intents:
+    - famous-wombats-chew
