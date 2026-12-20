@@ -4,7 +4,7 @@ name: Dependabot
 # must be required there, or a failing one will not stop the merge.
 #
 # The merge is made with GITHUB_TOKEN, which starts no push workflows: CodSpeed and the
-# release flow skip that commit and pick it up on the next push to next.
+# release flow skip that commit and pick it up on the next push to master.
 on: pull_request
 permissions:
   contents: read
