@@ -1,5 +1,82 @@
 # @kitajs/html
 
+## 5.0.0
+
+### Major Changes
+
+- Kita Html v5. Read the
+  [migration guide](https://html.kitajs.org/guide/reference/migrating-from-v4) before
+  upgrading. To let a coding agent do the migration, install the bundled skill with
+  `npx skills add kitajs/html --skill kita-html`.
+
+  Breaking changes:
+
+  - The package is written in TypeScript and published as compiled files in `dist/` behind
+    an `exports` map. Deep imports such as `@kitajs/html/suspense.js` and
+    `@kitajs/html/jsx` no longer resolve.
+  - Type extensions are referenced without the `.d.ts` suffix, as in
+    `/// <reference types="@kitajs/html/htmx" />`, and can no longer be imported at
+    runtime.
+  - Removed `@kitajs/html/register` and the global `Html` it created. Use
+    `jsxImportSource` instead.
+  - Removed the global `SUSPENSE_ROOT`. Import `SuspenseRoot` from
+    `@kitajs/html/suspense`.
+  - Removed the `isUpper` and `toKebabCase` exports.
+  - A function passed as an attribute value throws. v4 rendered its unescaped source into
+    the attribute.
+  - `style` object keys render like React's. Custom properties such as `--mainColor` keep
+    their name, vendor keys such as `WebkitTransition` render as `-webkit-transition`, and
+    `JSX.CSSProperties` accepts custom properties (#537).
+  - Streamed Suspense ids include the request id, as in `B:<rid>:1`. The inline client
+    script lost its `id` attribute, which changes its CSP hash.
+
+- Move to TypeScript 7. `@kitajs/html` and the framework plugins require TypeScript 7.1 or
+  later and are compiled with it. TypeScript 7 loads no language service plugins, so XSS
+  detection moved to `kita-html check` from `@kitajs/html-cli`. `@kitajs/ts-html-plugin`
+  stays on TypeScript 6 and is deprecated.
+
+### Minor Changes
+
+- Ship the `kita-html` agent skill inside the package, for
+  [pnpm agent skills](https://pnpm.io/agent-skills). It includes the v4 to v5 migration
+  reference.
+
+- Add `AutoSuspense`, a Suspense boundary that needs no `rid` prop. It reads the request
+  id that the framework plugins provide when their `autoSuspense` option is enabled, or
+  that `runWithAutoSuspense()` provides elsewhere.
+
+- Add the `safe` attribute to `Fragment`, to escape children passed to a component:
+  `<Card><Fragment safe>{userInput}</Fragment></Card>`
+
+- Add `@kitajs/html/custom-elements` type extension that allows any dashed tag name with
+  any attribute
+
+### Patch Changes
+
+- Fix Suspense streaming:
+
+  - Boundaries created after an `await` in an async root are streamed. In v4 their
+    fallback was never replaced.
+  - Boundary ids stay unique when boundaries settle out of order.
+  - A failing boundary under an async root destroys the response stream with its error
+    instead of raising an unhandled rejection.
+  - `abortSuspenseRequest()` releases the state of a request whose client disconnected.
+  - `0` is accepted as `rid`.
+
+- Improve rendering performance by allocating fewer intermediate strings
+
+  Tag, attribute and style property name fragments are cached, element props are read in a
+  single pass, nested children arrays are joined without copying, and async children are
+  wrapped with one promise instead of two. Style objects render up to 2.4x faster,
+  fragments and lists with siblings 2x faster and typical pages 1.2x to 1.5x faster.
+
+- Fix `RangeError: Maximum call stack size exceeded` when a children array with more than
+  ~120k items has siblings, and stop `contentsToString` from flattening the arrays it
+  receives in place
+
+- Fix children that are thenables but not native promises, such as query builders,
+  rendering as `undefined` or `[object Object]` instead of their resolved value
+
 ## 5.0.0-next.5
 
 ### Patch Changes

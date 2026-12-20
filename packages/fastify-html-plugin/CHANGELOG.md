@@ -1,5 +1,46 @@
 # @kitajs/fastify-html-plugin
 
+## 5.0.0
+
+### Major Changes
+
+- Kita Html v5. Read the
+  [migration guide](https://html.kitajs.org/guide/reference/migrating-from-v4) before
+  upgrading.
+
+  Breaking changes:
+
+  - Requires `@kitajs/html` 5. Upgrade both packages together.
+  - The plugin is a named export only. Replace
+    `import kitaHtml from '@kitajs/fastify-html-plugin'` and a bare
+    `require('@kitajs/fastify-html-plugin')` with
+    `import { fastifyKitaHtml } from '@kitajs/fastify-html-plugin'`.
+  - `FastifyKitaHtmlOptions` is a named type export instead of a member of the
+    `fastifyKitaHtml` namespace.
+  - The optional peer dependency is `@kitajs/html-cli` instead of
+    `@kitajs/ts-html-plugin`.
+
+- Move to TypeScript 7. `@kitajs/html` and the framework plugins require TypeScript 7.1 or
+  later and are compiled with it. TypeScript 7 loads no language service plugins, so XSS
+  detection moved to `kita-html check` from `@kitajs/html-cli`. `@kitajs/ts-html-plugin`
+  stays on TypeScript 6 and is deprecated.
+
+### Minor Changes
+
+- Add `AutoSuspense`, a Suspense boundary that needs no `rid` prop. It reads the request
+  id that the framework plugins provide when their `autoSuspense` option is enabled, or
+  that `runWithAutoSuspense()` provides elsewhere.
+
+### Patch Changes
+
+- Fix Suspense streaming:
+
+  - An async root keeps the replacements of boundaries that finish before it resolves.
+  - A `HEAD` request gets its headers and an empty body at once instead of waiting for
+    pending boundaries.
+  - A client that disconnects releases its pending boundaries.
+  - Streamed responses set `transfer-encoding: chunked`.
+
 ## 5.0.0-next.4
 
 ### Patch Changes

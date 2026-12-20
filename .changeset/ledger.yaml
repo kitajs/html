@@ -1,3 +1,7 @@
+'@kitajs/express-html-plugin@5.0.0':
+  dir: packages/express-html-plugin
+  intents:
+    - v5-express-html-plugin
 '@kitajs/express-html-plugin@5.0.0-next.0':
   dir: packages/express-html-plugin
   intents:
@@ -13,6 +17,13 @@
   dir: packages/express-html-plugin
   intents:
     - mighty-clocks-repeat
+'@kitajs/fastify-html-plugin@5.0.0':
+  dir: packages/fastify-html-plugin
+  intents:
+    - add-auto-suspense
+    - fix-fastify-suspense-streaming
+    - v5-fastify-breaking-changes
+    - v5-typescript-7
 '@kitajs/fastify-html-plugin@5.0.0-next.2':
   dir: packages/fastify-html-plugin
   intents:
@@ -31,6 +42,10 @@
   intents:
     - lucky-tigers-sip
     - mighty-clocks-repeat
+'@kitajs/h3-html-plugin@5.0.0':
+  dir: packages/h3-html-plugin
+  intents:
+    - v5-h3-html-plugin
 '@kitajs/h3-html-plugin@5.0.0-next.0':
   dir: packages/h3-html-plugin
   intents:
@@ -39,6 +54,10 @@
   dir: packages/h3-html-plugin
   intents:
     - mighty-clocks-repeat
+'@kitajs/html-cli@5.0.0':
+  dir: packages/cli
+  intents:
+    - v5-html-cli
 '@kitajs/html-cli@5.0.0-next.0':
   dir: packages/cli
   intents:
@@ -50,6 +69,19 @@
   intents:
     - lucky-tigers-sip
     - mighty-clocks-repeat
+'@kitajs/html@5.0.0':
+  dir: packages/html
+  intents:
+    - add-agent-skill
+    - add-auto-suspense
+    - add-fragment-safe
+    - faster-rendering
+    - fix-large-children-arrays
+    - fix-suspense-streaming
+    - fix-thenable-children
+    - polite-ducks-turn
+    - v5-html-breaking-changes
+    - v5-typescript-7
 '@kitajs/html@5.0.0-next.1':
   dir: packages/html
   intents:
@@ -87,6 +119,10 @@
   dir: packages/html
   intents:
     - mighty-clocks-repeat
+'@kitajs/nitro-html-plugin@5.0.0':
+  dir: packages/nitro-html-plugin
+  intents:
+    - v5-nitro-html-plugin
 '@kitajs/nitro-html-plugin@5.0.0-next.0':
   dir: packages/nitro-html-plugin
   intents:
@@ -95,6 +131,13 @@
   dir: packages/nitro-html-plugin
   intents:
     - mighty-clocks-repeat
+'@kitajs/ts-html-plugin@5.0.0':
+  dir: packages/ts-html-plugin
+  intents:
+    - fix-xss-scan-output
+    - v5-ts-html-plugin-deprecated
+    - v5-ts-html-plugin-stricter-detection
+    - v5-typescript-7
 '@kitajs/ts-html-plugin@5.0.0-next.2':
   dir: packages/ts-html-plugin
   intents:

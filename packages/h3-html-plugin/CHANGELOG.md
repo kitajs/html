@@ -1,5 +1,14 @@
 # @kitajs/h3-html-plugin
 
+## 5.0.0
+
+### Major Changes
+
+- Add the H3 v2 integration. `h3KitaHtml()` adds `event.html()`, with the HTML content
+  type, automatic doctype and Suspense streaming. `defineKitaHandler()` is for handlers
+  whose async root creates its first Suspense boundary after an `await`. The package is
+  ESM only.
+
 ## 5.0.0-next.1
 
 ### Patch Changes
