@@ -56,6 +56,11 @@ html.dark {
     radial-gradient(122.65% 88.24% at 0% 0%, #5d2e28 0%, #12121200 100%), #121212;
 }
 
+/* Rspress sizes hero buttons with min-width only, so longer labels touch the border */
+.rp-home-hero__action.rp-button--big {
+  padding: 0 24px;
+}
+
 /* Hero badge animation */
 :global(.rp-home-hero__badge)::before {
   animation: breathe 3s ease-in-out infinite reverse;
