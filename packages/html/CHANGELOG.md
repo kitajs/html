@@ -1,5 +1,15 @@
 # @kitajs/html
 
+## 5.0.3
+
+### Patch Changes
+
+- Allocate less memory when rendering async children, `Suspense`, `renderToStream` and
+  elements without attributes
+
+- Fix `Suspense` content lost when it resolved right before the async root that rendered
+  it
+
 ## 5.0.2
 
 ### Patch Changes

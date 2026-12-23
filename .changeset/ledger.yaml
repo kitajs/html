@@ -131,6 +131,11 @@
   dir: packages/html
   intents:
     - weak-mails-sit
+'@kitajs/html@5.0.3':
+  dir: packages/html
+  intents:
+    - purple-camels-cough
+    - quick-roots-wait
 '@kitajs/nitro-html-plugin@5.0.0':
   dir: packages/nitro-html-plugin
   intents:
