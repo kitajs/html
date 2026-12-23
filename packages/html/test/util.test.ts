@@ -74,6 +74,32 @@ describe('Util', () => {
 
     expect(result instanceof Promise).toBeTruthy()
     expect(await result).toBe('abcd')
+
+    // Text between promises keeps its position, and is escaped exactly once
+    expect(
+      await Html.contentsToString(
+        [
+          '<',
+          Promise.resolve([1, Promise.resolve('&'), null]),
+          ['"', Promise.resolve('b')],
+          2,
+          Promise.resolve("'")
+        ],
+        true
+      )
+    ).toBe('&lt;1&amp;&#34;b2&#39;')
+  })
+
+  test('Arrays filled by a pending sibling are read after it settles', async () => {
+    const scripts: string[] = []
+    const head = Promise.resolve().then(() => {
+      scripts.push('<script></script>')
+      return '<head></head>'
+    })
+
+    expect(await Html.contentsToString([head, scripts])).toBe(
+      '<head></head><script></script>'
+    )
   })
 
   test('Nested arrays are joined without modifying the input', () => {

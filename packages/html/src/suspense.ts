@@ -1,5 +1,7 @@
 import { AsyncLocalStorage } from 'node:async_hooks'
 import { PassThrough, Readable } from 'node:stream'
+import { setImmediate } from 'node:timers'
+import { isThenable } from './helpers.js'
 import type { Children } from './index.js'
 import { contentsToString, contentToString } from './index.js'
 
@@ -123,6 +125,55 @@ export function runWithAutoSuspense<R>(rid: number | string, callback: () => R):
 }
 
 function noop() {}
+
+/**
+ * Creates the state shared by every boundary of a request.
+ *
+ * @param rid The request ID that owns the state.
+ * @param pendingRoot Whether an unresolved root still owns the state.
+ */
+function createRequestData(rid: number | string, pendingRoot: boolean): RequestData {
+  return {
+    rid,
+    stream: new Readable({ read: noop }),
+    running: 0,
+    nextBoundaryId: 0,
+    pendingRoot,
+    sent: false,
+    responseStream: undefined
+  }
+}
+
+/**
+ * Creates a stream with a single html chunk.
+ *
+ * Emits the same string chunk as `Readable.from([html])`, without the async iterator it
+ * runs underneath.
+ *
+ * @param html The complete html.
+ */
+function createHtmlStream(html: string): Readable {
+  const stream = new Readable({ objectMode: true, highWaterMark: 1, read: noop })
+
+  stream.push(html)
+  stream.push(null)
+
+  return stream
+}
+
+/**
+ * Creates a stream that fails when it is first read, to avoid throwing.
+ *
+ * @param error The error to emit.
+ */
+function createErrorStream(error: unknown): Readable {
+  return new Readable({
+    read() {
+      this.emit('error', error)
+      this.push(null)
+    }
+  })
+}
 
 /**
  * Closes request state after its async root and all Suspense boundaries have settled.
@@ -279,16 +330,7 @@ export function Suspense(props: SuspenseProps): JSX.Element {
     // Creating the request data lazily allows
     // faster render() calls when no suspense
     // components are used.
-    data = {
-      rid: props.rid,
-      stream: new Readable({ read: noop }),
-      running: 0,
-      nextBoundaryId: 0,
-      pendingRoot: false,
-      sent: false,
-      responseStream: undefined
-    }
-
+    data = createRequestData(props.rid, false)
     SuspenseRoot.requests.set(props.rid, data)
   }
 
@@ -299,48 +341,7 @@ export function Suspense(props: SuspenseProps): JSX.Element {
   const run = ++data.nextBoundaryId
   const suspenseKey = `${props.rid}:${run}`
 
-  void children
-    .then(writeStreamTemplate)
-    .catch(function errorRecover(error) {
-      // No catch block was specified, so we can
-      // re-throw the error.
-      if (!props.catch) {
-        throw error
-      }
-
-      let html: JSX.Element
-
-      // Unwraps error handler
-      if (typeof props.catch === 'function') {
-        html = props.catch(error)
-      } else {
-        html = props.catch
-      }
-
-      // handles if catch block returns a string
-      if (typeof html === 'string') {
-        return writeStreamTemplate(html)
-      }
-
-      // must be a promise
-      return html.then(writeStreamTemplate)
-    })
-    .catch(function writeFatalError(error) {
-      if (SuspenseRoot.requests.get(props.rid) === data && !data.stream.destroyed) {
-        data.stream.emit('error', error)
-      }
-    })
-    .finally(function clearRequestData() {
-      if (!data) {
-        // Without request state this boundary never incremented the running count.
-        return
-      }
-
-      data.running -= 1
-
-      // The last boundary cannot close the stream while its async root still owns it.
-      finishRequest(props.rid, data)
-    })
+  void streamBoundary(children, props.catch, data, suspenseKey)
 
   // Always will be a single children because multiple
   // root tags aren't a valid JSX syntax
@@ -354,39 +355,101 @@ export function Suspense(props: SuspenseProps): JSX.Element {
   return fallback.then(function resolveCallback(resolved) {
     return `<div id="B:${suspenseKey}" data-sf>${resolved}</div>`
   })
+}
 
-  /**
-   * This function may be called by the catch handler in case the error could be handled.
-   *
-   * @param result
-   */
-  function writeStreamTemplate(result: string) {
-    if (
-      // just to typecheck
-      !data ||
-      // A reused ID may now belong to another response.
-      SuspenseRoot.requests.get(props.rid) !== data ||
-      // Stream was already closed/cleared out.
-      data.stream.destroyed ||
-      data.stream.closed
-    ) {
-      return
+/**
+ * Waits for the children of a boundary and streams them, or the result of its error
+ * handler.
+ *
+ * A single async function instead of a then/catch/finally chain, which allocated a
+ * closure and a promise for each step and kept all of the boundary props alive.
+ *
+ * @param children The pending children.
+ * @param handler The `catch` prop of the boundary.
+ * @param data The request state the boundary belongs to.
+ * @param suspenseKey The unique key of the boundary.
+ */
+async function streamBoundary(
+  children: Promise<string>,
+  handler: SuspenseProps['catch'],
+  data: RequestData,
+  suspenseKey: string
+): Promise<void> {
+  try {
+    try {
+      writeStreamTemplate(await children, data, suspenseKey)
+    } catch (error) {
+      // No catch block was specified, so we can
+      // re-throw the error.
+      if (!handler) {
+        throw error
+      }
+
+      const html = typeof handler === 'function' ? handler(error) : handler
+
+      if (typeof html !== 'string' && !isThenable(html)) {
+        throw new TypeError('The `catch` of a Suspense must be a string or a promise.')
+      }
+
+      writeStreamTemplate(typeof html === 'string' ? html : await html, data, suspenseKey)
+    }
+  } catch (error) {
+    try {
+      if (SuspenseRoot.requests.get(data.rid) === data && !data.stream.destroyed) {
+        data.stream.emit('error', error)
+      }
+    } finally {
+      releaseBoundary(data)
     }
 
-    // Writes the suspense script if its the first
-    // suspense component in this request data. This way following
-    // templates+scripts can be executed
-    if (SuspenseRoot.autoScript && data.sent === false) {
-      data.stream.push(SuspenseScript)
-      data.sent = true
-    }
-
-    // Writes the chunk
-    data.stream.push(
-      // prettier-ignore
-      `<template id="N:${suspenseKey}" data-sr>${result}</template><script id="S:${suspenseKey}" data-ss>$KITA_RC(${JSON.stringify(suspenseKey)})</script>`
-    )
+    return
   }
+
+  // An async root that awaited before creating this boundary is only matched with the
+  // request state after it resolves. Its remaining promises may need more microtasks than
+  // this boundary did, so the state must outlive all of them.
+  setImmediate(releaseBoundary, data)
+}
+
+/** Marks a boundary as settled, closing the request if it was the last one. */
+function releaseBoundary(data: RequestData) {
+  data.running -= 1
+
+  // The last boundary cannot close the stream while its async root still owns it.
+  finishRequest(data.rid, data)
+}
+
+/**
+ * Writes the replacement of a boundary fallback into the request stream.
+ *
+ * @param result The html that replaces the fallback.
+ * @param data The request state the boundary belongs to.
+ * @param suspenseKey The unique key of the boundary.
+ */
+function writeStreamTemplate(result: string, data: RequestData, suspenseKey: string) {
+  if (
+    // A reused ID may now belong to another response.
+    SuspenseRoot.requests.get(data.rid) !== data ||
+    // Stream was already closed/cleared out.
+    data.stream.destroyed ||
+    data.stream.closed
+  ) {
+    return
+  }
+
+  // Writes the suspense script if its the first
+  // suspense component in this request data. This way following
+  // templates+scripts can be executed
+  if (SuspenseRoot.autoScript && data.sent === false) {
+    data.stream.push(SuspenseScript)
+    data.sent = true
+  }
+
+  // Writes the chunk
+  data.stream.push(
+    // prettier-ignore
+    `<template id="N:${suspenseKey}" data-sr>${result}</template><script id="S:${suspenseKey}" data-ss>$KITA_RC(${JSON.stringify(suspenseKey)})</script>`
+  )
 }
 
 /**
@@ -456,25 +519,11 @@ export function renderToStream(
     // error here to keep original stack trace
     const error = new Error(`The provided Request Id is already in use: ${rid}.`)
 
-    // returns errored stream to avoid throws
-    return new Readable({
-      read() {
-        this.emit('error', error)
-        this.push(null)
-      }
-    })
+    return createErrorStream(error)
   }
 
   if (typeof html === 'function') {
-    const requestData: RequestData = {
-      rid,
-      stream: new Readable({ read: noop }),
-      running: 0,
-      nextBoundaryId: 0,
-      pendingRoot: true,
-      sent: false,
-      responseStream: undefined
-    }
+    const requestData = createRequestData(rid, true)
 
     // Reserve request state before an async factory can resume and create its first
     // Suspense boundary.
@@ -495,13 +544,7 @@ export function renderToStream(
         SuspenseRoot.requests.delete(rid)
       }
 
-      // returns errored stream to avoid throws
-      return new Readable({
-        read() {
-          this.emit('error', error)
-          this.push(null)
-        }
-      })
+      return createErrorStream(error)
     }
 
     if (typeof html === 'string') {
@@ -512,7 +555,7 @@ export function renderToStream(
       // Preserve the ordinary stream path when the reservation was never used.
       if (requestData.running === 0) {
         finishRequest(rid, requestData)
-        return Readable.from([html])
+        return createHtmlStream(html)
       }
     }
   }
@@ -523,7 +566,7 @@ export function renderToStream(
   // No suspense was used, just return the HTML as a stream
   if (!requestData) {
     if (typeof html === 'string') {
-      return Readable.from([html])
+      return createHtmlStream(html)
     }
 
     return new Readable({

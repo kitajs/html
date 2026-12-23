@@ -98,6 +98,8 @@ const CACHE_LIMIT = 1024
 export type TagParts = {
   /** `<name`, followed by the attributes and `>` or `/>`. */
   open: string
+  /** `<name>`, used when there are no attributes. */
+  bare: string
   /** `</name>`. */
   close: string
   /** If the tag is a void element and must be rendered as `<name/>`. */
@@ -140,6 +142,7 @@ export function tagParts(name: string): TagParts {
   if (parts === undefined) {
     parts = {
       open: '<' + name,
+      bare: '<' + name + '>',
       close: '</' + name + '>',
       void: isVoidElement(name)
     }

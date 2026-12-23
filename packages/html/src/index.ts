@@ -10,9 +10,9 @@ import {
   isVoidElement,
   joinClasses,
   styleProperty,
-  tagParts,
-  type TagParts
+  tagParts
 } from './helpers.js'
+import { resolveContent, resolveContents, resolveElement } from './resolve.js'
 
 export { isVoidElement }
 
@@ -162,6 +162,11 @@ export function styleToString(this: void, style: object | string): string {
  * @param attributes The object the attribute belongs to.
  */
 function attributeToString(key: string, value: any, attributes: any): string {
+  // Most attributes are strings, and only these names treat a string differently.
+  if (typeof value === 'string' && key !== 'className' && key !== 'attrs') {
+    return attributePrefix(key) + escapeQuotes(value) + '"'
+  }
+
   if (value === null || value === undefined) {
     return ''
   }
@@ -320,34 +325,6 @@ export function contentsToString(
 }
 
 /**
- * Waits for the first pending content and everything after it, then joins the result.
- *
- * @param prefix The already joined contents before the pending one.
- * @param pending The first unresolved content.
- * @param contents The contents being joined.
- * @param from The index of the first content after `pending`.
- * @param escape If the final result should be escaped.
- */
-function resolveContents(
-  prefix: string,
-  pending: Children,
-  contents: Children[],
-  from: number,
-  escape: boolean | undefined
-): Promise<string> {
-  const rest: Children[] = [prefix, pending]
-
-  for (let index = from; index < contents.length; index++) {
-    rest.push(contents[index])
-  }
-
-  // @ts-expect-error - Type instantiation is excessively deep and possibly infinite.
-  return Promise.all(rest).then(function resolveRest(resolved) {
-    return contentsToString(resolved, escape)
-  })
-}
-
-/**
  * Transforms a single content into a string.
  *
  * @param content The content to transform.
@@ -383,31 +360,10 @@ export function contentToString(
   }
 
   if (typeof content.then === 'function') {
-    // Promise.resolve returns native promises as is and converts other thenables, so
-    // callers can rely on `typeof result === 'string'` to detect sync results.
-    return Promise.resolve(content).then(function resolveContent(resolved) {
-      return contentToString(resolved, escape)
-    })
+    return resolveContent(content, escape)
   }
 
   throw new Error('Objects are not valid as a KitaJSX child')
-}
-
-/**
- * Wraps rendered contents with the given tag.
- *
- * @param tag The tag to wrap the contents with.
- * @param attrs The serialized attributes.
- * @param contents The rendered contents.
- */
-function wrapContents(tag: TagParts, attrs: string, contents: JSX.Element): JSX.Element {
-  if (typeof contents === 'string') {
-    return tag.open + attrs + '>' + contents + tag.close
-  }
-
-  return contents.then(function resolveContents(resolved) {
-    return tag.open + attrs + '>' + resolved + tag.close
-  })
 }
 
 /**
@@ -428,25 +384,24 @@ function renderTag(
 
   // Empty children only matter for void elements, others render the same either way.
   if (
-    children === undefined ||
-    (tag.void && Array.isArray(children) && children.length === 0)
+    tag.void &&
+    (children === undefined || (Array.isArray(children) && children.length === 0))
   ) {
-    if (tag.void) {
-      return tag.open + attrs + '/>'
-    }
-
-    return tag.open + attrs + '>' + tag.close
+    return tag.open + attrs + '/>'
   }
 
-  // Async children are resolved once and wrapped in the same step, instead of chaining
-  // one promise in contentToString and another one to wrap it.
+  const open = attrs === '' ? tag.bare : tag.open + attrs + '>'
+
   if (isThenable(children)) {
-    return Promise.resolve(children).then(function resolveChildren(resolved) {
-      return wrapContents(tag, attrs, contentToString(resolved, safe))
-    })
+    return resolveElement(open, children, tag.close, safe)
   }
 
-  return wrapContents(tag, attrs, contentToString(children, safe))
+  const contents = contentToString(children, safe)
+
+  // Pending contents are already escaped by contentToString.
+  return typeof contents === 'string'
+    ? open + contents + tag.close
+    : resolveElement(open, contents, tag.close, false)
 }
 
 /**
