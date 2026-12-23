@@ -113,6 +113,7 @@ describe('HTML Escaping', () => {
     expect(Html.escapeHtml('<script>ab')).toBe('&lt;script>ab')
     expect(Html.escapeHtml('<script>')).toBe('&lt;script>')
     expect(Html.escapeHtml('<script><script>')).toBe('&lt;script>&lt;script>')
+    expect(Html.escapeHtml(`a&<"'b`)).toBe('a&amp;&lt;&#34;&#39;b')
 
     expect(Html.escapeHtml('lalala' + '<script>alert(1)</script>' + 'lalala')).toBe(
       'lalala&lt;script>alert(1)&lt;/script>lalala'

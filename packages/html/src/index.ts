@@ -67,38 +67,39 @@ export let escapeHtml: (this: void, value: any) => string = (value) => {
   }
 
   // This is a optimization to avoid the whole conversion process when the
-  // string does not contain any uppercase characters.
-  if (!ESCAPED_REGEX.test(value)) {
+  // string does not contain any characters to escape.
+  let end = value.search(ESCAPED_REGEX)
+
+  if (end === -1) {
     return value
   }
 
   const length = value.length
 
   let escaped = '',
-    start = 0,
-    end = 0
+    start = 0
 
   // Escapes double quotes to be used inside attributes
   // Faster than using regex
   // https://jsperf.app/kakihu
   for (; end < length; end++) {
     // https://wonko.com/post/html-escaping
-    switch (value[end]) {
-      case '&':
+    switch (value.charCodeAt(end)) {
+      case 38 /* & */:
         escaped += value.slice(start, end) + '&amp;'
         start = end + 1
         continue
       // We don't need to escape > because it is only used to close tags.
       // https://stackoverflow.com/a/9189067
-      case '<':
+      case 60 /* < */:
         escaped += value.slice(start, end) + '&lt;'
         start = end + 1
         continue
-      case '"':
+      case 34 /* " */:
         escaped += value.slice(start, end) + '&#34;'
         start = end + 1
         continue
-      case "'":
+      case 39 /* ' */:
         escaped += value.slice(start, end) + '&#39;'
         start = end + 1
         continue
