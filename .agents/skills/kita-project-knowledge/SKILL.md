@@ -153,6 +153,11 @@ When you need information about specific topics, read these documentation files:
   - Upgrading from older versions
   - Breaking changes
 
+- **Migrating from template strings**:
+  `packages/docs/docs/guide/reference/migrating-from-template-strings.md`
+  - ghtml, common-tags, html-template-tag, hono/html, vhtml, typed-html
+  - Escaping differences
+
 - **Additional configuration**: `packages/docs/docs/guide/reference/additional-config.md`
   - tsconfig.json setup
   - Editor configuration
