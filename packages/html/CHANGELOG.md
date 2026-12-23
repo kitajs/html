@@ -1,5 +1,11 @@
 # @kitajs/html
 
+## 5.0.2
+
+### Patch Changes
+
+- Speed up `escapeHtml` for strings that contain characters to escape
+
 ## 5.0.1
 
 ### Patch Changes
