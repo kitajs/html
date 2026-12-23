@@ -22,6 +22,8 @@ output.
 ```
 src/
 ├── index.ts          # Core runtime: escaping, attributes, element creation
+├── resolve.ts        # Everything that waits for async children
+├── helpers.ts        # Name caches and small string helpers
 ├── jsx-runtime.ts    # Modern JSX transform runtime (jsx, jsxs, Fragment)
 ├── jsx-dev-runtime.ts # Development JSX transform (adds jsxDEV)
 ├── jsx.ts            # Global JSX namespace type definitions
@@ -116,12 +118,22 @@ When any child is a Promise, the entire parent tree becomes async:
 
 ```typescript
 if (typeof content.then === 'function') {
-  return Promise.all(contents.slice(index)).then(function resolveContents(resolved) {
-    resolved.unshift(result)
-    return contentsToString(resolved, escape)
-  })
+  return resolveContents(result, content, contents, index + 1, escape)
 }
 ```
+
+`resolveContents` joins primitive siblings immediately and passes the rest to
+`Promise.all`. Keep `.then()` callbacks in `resolve.ts`: V8 allocates the scope captured
+by a closure when the function creating it is entered, so a callback inside `renderTag` or
+`contentToString` would also cost memory on synchronous renders.
+
+`resolve.ts` and `index.ts` import each other. This is safe while `resolve.ts` only uses
+those imports inside functions, never at the top level.
+
+Declare public functions in `index.ts` instead of re-exporting them from another file.
+TypeScript compiles re-exports to getters, which break `import Html from '@kitajs/html'`
+in tools that wrap CommonJS modules, such as Vitest. `isVoidElement` is the only
+exception.
 
 ### Void Elements
 

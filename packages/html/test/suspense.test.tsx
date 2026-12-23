@@ -7,6 +7,7 @@ import {
   abortSuspenseRequest,
   AutoSuspense,
   renderToStream,
+  resolveHtmlStream,
   runWithAutoSuspense,
   SuspenseScript as safeSuspenseScript,
   Suspense,
@@ -645,6 +646,47 @@ describe('Suspense - error handling', () => {
     )
 
     expect(result).toContain('<div>error occurred</div>')
+  })
+
+  test('keeps the request state until an awaited root can claim it', async () => {
+    const rid = 'awaited-root'
+
+    async function Nested({ depth }: { depth: number }): Promise<string> {
+      await null
+      return depth ? <Nested depth={depth - 1} /> : 'footer'
+    }
+
+    async function Page() {
+      await null
+
+      return (
+        <main>
+          <Suspense rid={rid} fallback="loading">
+            {Promise.resolve('loaded')}
+          </Suspense>
+          <Nested depth={10} />
+        </main>
+      )
+    }
+
+    // Integrations look the state up only after an awaited root resolves
+    const html = await (<Page />)
+    const data = SuspenseRoot.requests.get(rid)
+
+    expect(html).toContain('footer')
+    expect(await text(resolveHtmlStream(html, data!))).toContain('loaded</template>')
+  })
+
+  test('invalid catch results fail the stream', async () => {
+    await expect(
+      text(
+        renderToStream((r) => (
+          <Suspense rid={r} fallback="loading" catch={() => null as unknown as string}>
+            {Promise.reject(new Error('original'))}
+          </Suspense>
+        ))
+      )
+    ).rejects.toThrow(TypeError)
   })
 
   test('catch handler as function receives error', async () => {
