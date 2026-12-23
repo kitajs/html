@@ -3,5 +3,6 @@
   "compatibility",
   "migrating-from-v4",
   "migrating-from-html",
+  "migrating-from-template-strings",
   "additional-config"
 ]
