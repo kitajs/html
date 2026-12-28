@@ -198,8 +198,8 @@ catalogs:
       specifier: ^6.0.1
       version: 6.0.1
     h3:
-      specifier: ^2.1.1
-      version: 2.1.1
+      specifier: ^2.1.2
+      version: 2.1.2
     jsdom:
       specifier: ^31.3.0
       version: 31.3.0
@@ -276,8 +276,8 @@ importers:
   benchmarks/honojsx:
     dependencies:
       hono:
-        specifier: ^5.0.3
-        version: 5.0.3
+        specifier: ^5.0.4
+        version: 5.0.4
       tslib:
         specifier: 'catalog:'
         version: 2.9.1
@@ -459,7 +459,7 @@ importers:
         version: 26.6.12
       h3:
         specifier: 'catalog:'
-        version: 2.1.1(crossws@0.4.17(srvx@1.0.10))(ocache@0.3.2)
+        version: 2.1.2(crossws@0.4.17(srvx@1.0.10))(ocache@0.3.2)
       tslib:
         specifier: 'catalog:'
         version: 2.9.1
@@ -527,14 +527,14 @@ importers:
         specifier: ^4.0.6
         version: 4.0.6(supports-color@8.1.1)
       '@oclif/plugin-help':
-        specifier: ^7.0.13
-        version: 7.0.13
+        specifier: ^7.0.15
+        version: 7.0.15
       '@oclif/plugin-not-found':
-        specifier: ^4.0.8
-        version: 4.0.8(@types/node@26.6.12)
+        specifier: ^4.0.14
+        version: 4.0.14(@types/node@26.6.12)
       '@oclif/plugin-version':
-        specifier: ^3.0.14
-        version: 3.0.14
+        specifier: ^3.0.16
+        version: 3.0.16
       '@oclif/plugin-warn-if-update-available':
         specifier: ^4.0.5
         version: 4.0.5(supports-color@8.1.1)
@@ -745,7 +745,7 @@ importers:
         version: 5.1.2(vitest@5.1.2)
       h3:
         specifier: 'catalog:'
-        version: 2.1.1(crossws@0.4.17(srvx@1.0.10))(ocache@0.3.2)
+        version: 2.1.2(crossws@0.4.17(srvx@1.0.10))(ocache@0.3.2)
       jsdom:
         specifier: 'catalog:'
         version: 31.3.0
@@ -1598,16 +1598,16 @@ packages:
     resolution: {integrity: sha512-TCdtU3jMG2OJPTIUu9a4qpG/CW6t0ymbk4/GdLfc/o2455AhdYJphIaIpNe772xFhcqceVDg1kWUB5lacDaw2w==}
     engines: {node: '>=22.0.0'}
 
-  '@oclif/plugin-help@7.0.13':
-    resolution: {integrity: sha512-JhT03ovbzGfQ+E/v75MDToDQHJxr6aFXxy8z9BGxaaBGg8v/YCT3peg+XQkvuf3InMaugGqq5vxxXx8V6zE0BA==}
+  '@oclif/plugin-help@7.0.15':
+    resolution: {integrity: sha512-uxWOCImQbVcvpitkbh05ZRbhwkZHNlo0dzYlSFoUSlnjxGXGF0453LC0vMtujJQicZg0r5tEu5N6jrQhPOI+mw==}
     engines: {node: '>=22.0.0'}
 
-  '@oclif/plugin-not-found@4.0.8':
-    resolution: {integrity: sha512-VnDgyZ5Nl2krHjdnnkbAnLvJsDQD+vT2qspSbN+UO8pIC66y9aIHcRKF1kNz699Bat5dU3UUK4bV8d02d31GZw==}
+  '@oclif/plugin-not-found@4.0.14':
+    resolution: {integrity: sha512-T2H4AxrORlHE9HBI9MQMUIQE/2uN2I30Xvs+dElZuMIYdG3If2basKqlLaJLOTzy7lpMlIPThXUd6Mbb/hHxBQ==}
     engines: {node: '>=22.0.0'}
 
-  '@oclif/plugin-version@3.0.14':
-    resolution: {integrity: sha512-aObcBVukZjUZOH9sI9GtVhG1MjDQa1pdQzOppTpEnLtMeHpRbyQxBf2RXL+2FCsU6LKafShqA0vfT4lm/LJpPQ==}
+  '@oclif/plugin-version@3.0.16':
+    resolution: {integrity: sha512-tkmJVrKS9f0ss1sD8/1mUZ1dkuaBDX5uuG76xYXrA0i2oioxXCOd9gKI1vkIDGRH6GlMdtxlqD6LVw9oEU3+Eg==}
     engines: {node: '>=22.0.0'}
 
   '@oclif/plugin-warn-if-update-available@4.0.5':
@@ -3373,6 +3373,19 @@ packages:
       ocache:
         optional: true
 
+  h3@2.1.2:
+    resolution: {integrity: sha512-dg3f8qE/v9U5KORmzTo8uTpp9HdjnQkEfRrEow0V5t4gxzrLJEA1jR2A+XP4CwaVrVsYN36d02JaS/gezHttTA==}
+    engines: {node: '>=20.19.0'}
+    hasBin: true
+    peerDependencies:
+      crossws: ^0.4.12
+      ocache: '>=0.3.0'
+    peerDependenciesMeta:
+      crossws:
+        optional: true
+      ocache:
+        optional: true
+
   has-flag@4.0.0:
     resolution: {integrity: sha512-EykJT/Q1KjTWctppgIAgfSO0tKVuZUjhgMr17kqTumMl6Afv3EISleU7qZUzoXDFTAHTDC4NOoG/ZxU3EvlMPQ==}
     engines: {node: '>=8'}
@@ -3452,8 +3465,8 @@ packages:
   highlightjs-vue@1.0.0:
     resolution: {integrity: sha512-PDEfEF102G23vHmPhLyPboFCD+BkMGu+GuJe2d9/eH4FsCwvgBpnc9n0pGE+ffKdph38s6foEZiEjdgHdzp+IA==}
 
-  hono@5.0.3:
-    resolution: {integrity: sha512-2xMH6gh8+aX9cAOtx+IflNZIwEHP5tvs7ENACWW07kyAIAdSqKl3XkfcTvZLfIgmAuPvhOSVcCW6toMOMpHANw==}
+  hono@5.0.4:
+    resolution: {integrity: sha512-W/f29eDpgufXaNC7fciTRv5kWzK8clsJ5a6iK2qqqFA/z+t+Px7XkzV57TTwwOPLZEi2eCzYBEePyJ/vHQQ4nQ==}
     engines: {node: '>=22.12.0'}
 
   hookable@6.1.2:
@@ -5180,6 +5193,11 @@ packages:
     engines: {node: '>=20.16.0'}
     hasBin: true
 
+  srvx@1.0.11:
+    resolution: {integrity: sha512-EiQ9BorpHby+cp3qjYhQ/zIV4TYW7MrFqj20c64nkpScOpSC5Vx66kvmonm61q4oWm3dlk94KpWFntbo9sLVmg==}
+    engines: {node: '>=20.16.0'}
+    hasBin: true
+
   stack-trace@1.0.0-pre2:
     resolution: {integrity: sha512-2ztBJRek8IVofG9DBJqdy2N5kulaacX30Nz7xmkYF6ale9WBVmIy6mFBchvGX7Vx/MyjBhx+Rcxqrj+dbOnQ6A==}
     engines: {node: '>=16'}
@@ -6418,11 +6436,11 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@oclif/plugin-help@7.0.13':
+  '@oclif/plugin-help@7.0.15':
     dependencies:
       '@oclif/core': 5.1.18
 
-  '@oclif/plugin-not-found@4.0.8(@types/node@26.6.12)':
+  '@oclif/plugin-not-found@4.0.14(@types/node@26.6.12)':
     dependencies:
       '@inquirer/prompts': 7.10.1(@types/node@26.6.12)
       '@oclif/core': 5.1.18
@@ -6431,7 +6449,7 @@ snapshots:
     transitivePeerDependencies:
       - '@types/node'
 
-  '@oclif/plugin-version@3.0.14':
+  '@oclif/plugin-version@3.0.16':
     dependencies:
       '@oclif/core': 5.1.18
       ansis: 3.17.0
@@ -8218,6 +8236,14 @@ snapshots:
       crossws: 0.4.17(srvx@1.0.10)
       ocache: 0.3.2
 
+  h3@2.1.2(crossws@0.4.17(srvx@1.0.10))(ocache@0.3.2):
+    dependencies:
+      rou3: 1.0.0
+      srvx: 1.0.11
+    optionalDependencies:
+      crossws: 0.4.17(srvx@1.0.10)
+      ocache: 0.3.2
+
   has-flag@4.0.0: {}
 
   has-symbols@1.1.0: {}
@@ -8401,7 +8427,7 @@ snapshots:
 
   highlightjs-vue@1.0.0: {}
 
-  hono@5.0.3: {}
+  hono@5.0.4: {}
 
   hookable@6.1.2: {}
 
@@ -10744,6 +10770,8 @@ snapshots:
   sprintf-js@1.0.3: {}
 
   srvx@1.0.10: {}
+
+  srvx@1.0.11: {}
 
   stack-trace@1.0.0-pre2: {}
 
