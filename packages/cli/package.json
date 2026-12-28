@@ -63,7 +63,7 @@
     "@oclif/test": "^5.0.3",
     "@types/node": "catalog:",
     "@vitest/coverage-v8": "catalog:",
-    "ts-json-schema-generator": "^2.10.0",
+    "ts-json-schema-generator": "^3.0.0",
     "typescript": "catalog:",
     "vitest": "catalog:"
   },
