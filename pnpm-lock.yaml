@@ -459,7 +459,7 @@ importers:
         version: 26.6.12
       h3:
         specifier: 'catalog:'
-        version: 2.1.2(crossws@0.4.17(srvx@1.0.10))(ocache@0.3.2)
+        version: 2.1.2(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.2)
       tslib:
         specifier: 'catalog:'
         version: 2.9.1
@@ -745,7 +745,7 @@ importers:
         version: 5.1.2(vitest@5.1.2)
       h3:
         specifier: 'catalog:'
-        version: 2.1.2(crossws@0.4.17(srvx@1.0.10))(ocache@0.3.2)
+        version: 2.1.2(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.2)
       jsdom:
         specifier: 'catalog:'
         version: 31.3.0
@@ -3360,19 +3360,6 @@ packages:
     resolution: {integrity: sha512-5v6yZd4JK3eMI3FqqCouswVqwugaA9r4dNZB1wwcmrD02QkV5H0y7XBQW8QwQqEaZY1pM9aqORSORhJRdNK44Q==}
     engines: {node: '>=6.0'}
 
-  h3@2.1.1:
-    resolution: {integrity: sha512-yRUnPlR5YTaEjF7QMv1EupeJK8AiWot2VVyIJzMM/7dgdEvWGYCD1bDlTfm0o0tglpagRBlQKmnDliLS+0nFmA==}
-    engines: {node: '>=20.19.0'}
-    hasBin: true
-    peerDependencies:
-      crossws: ^0.4.12
-      ocache: '>=0.3.0'
-    peerDependenciesMeta:
-      crossws:
-        optional: true
-      ocache:
-        optional: true
-
   h3@2.1.2:
     resolution: {integrity: sha512-dg3f8qE/v9U5KORmzTo8uTpp9HdjnQkEfRrEow0V5t4gxzrLJEA1jR2A+XP4CwaVrVsYN36d02JaS/gezHttTA==}
     engines: {node: '>=20.19.0'}
@@ -5187,11 +5174,6 @@ packages:
 
   sprintf-js@1.0.3:
     resolution: {integrity: sha512-D9cPgkvLlV3t3IzL0D0YLvGA9Ahk4PcvVwUbN0dSGr1aP0Nrt4AEnTUbuGvquEC0mA64Gqt1fzirlRs5ibXx8g==}
-
-  srvx@1.0.10:
-    resolution: {integrity: sha512-3kIzb8RHaNTTuQEy/9hgh/UQudSzqYP6kZzyzBBULm1D4kGbgBU867Q/2kCfWS0X3GZuVEgmOKcY0nAXXBePXg==}
-    engines: {node: '>=20.16.0'}
-    hasBin: true
 
   srvx@1.0.11:
     resolution: {integrity: sha512-EiQ9BorpHby+cp3qjYhQ/zIV4TYW7MrFqj20c64nkpScOpSC5Vx66kvmonm61q4oWm3dlk94KpWFntbo9sLVmg==}
@@ -7725,9 +7707,9 @@ snapshots:
       shebang-command: 2.0.0
       which: 2.0.2
 
-  crossws@0.4.17(srvx@1.0.10):
+  crossws@0.4.17(srvx@1.0.11):
     optionalDependencies:
-      srvx: 1.0.10
+      srvx: 1.0.11
 
   csstype@3.2.4: {}
 
@@ -7854,8 +7836,8 @@ snapshots:
 
   env-runner@0.3.11:
     dependencies:
-      crossws: 0.4.17(srvx@1.0.10)
-      srvx: 1.0.10
+      crossws: 0.4.17(srvx@1.0.11)
+      srvx: 1.0.11
 
   error-stack-parser@2.1.4:
     dependencies:
@@ -8228,20 +8210,12 @@ snapshots:
       section-matter: 1.0.0
       strip-bom-string: 1.0.0
 
-  h3@2.1.1(crossws@0.4.17(srvx@1.0.10))(ocache@0.3.2):
-    dependencies:
-      rou3: 1.0.0
-      srvx: 1.0.10
-    optionalDependencies:
-      crossws: 0.4.17(srvx@1.0.10)
-      ocache: 0.3.2
-
-  h3@2.1.2(crossws@0.4.17(srvx@1.0.10))(ocache@0.3.2):
+  h3@2.1.2(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.2):
     dependencies:
       rou3: 1.0.0
       srvx: 1.0.11
     optionalDependencies:
-      crossws: 0.4.17(srvx@1.0.10)
+      crossws: 0.4.17(srvx@1.0.11)
       ocache: 0.3.2
 
   has-flag@4.0.0: {}
@@ -9785,12 +9759,12 @@ snapshots:
 
   nitro@3.0.261211-rc:
     dependencies:
-      crossws: 0.4.17(srvx@1.0.10)
+      crossws: 0.4.17(srvx@1.0.11)
       env-runner: 0.3.11
-      h3: 2.1.1(crossws@0.4.17(srvx@1.0.10))(ocache@0.3.2)
+      h3: 2.1.2(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.2)
       ocache: 0.3.2
       rou3: 1.0.0
-      srvx: 1.0.10
+      srvx: 1.0.11
 
   node-addon-api@7.1.1:
     optional: true
@@ -10768,8 +10742,6 @@ snapshots:
   split2@4.2.0: {}
 
   sprintf-js@1.0.3: {}
-
-  srvx@1.0.10: {}
 
   srvx@1.0.11: {}
 
