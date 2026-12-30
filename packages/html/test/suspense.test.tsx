@@ -164,6 +164,25 @@ describe('renderToStream', () => {
     ).toContain('<div>loaded</div>')
   })
 
+  // The rejected children and fallback also prove that no unhandled rejection is left
+  // behind, which vitest reports as a failure.
+  test.each(['a"b', 'a<b', 'a>b', 'a&b', 'a\\b', 'a\nb', ['a"b']])(
+    'rejects the invalid request id %j',
+    async (rid) => {
+      expect(() => (
+        <Suspense
+          rid={rid as string}
+          fallback={Promise.reject(new Error('fallback failed'))}
+          catch="failed"
+        >
+          {Promise.reject(new Error('children failed'))}
+        </Suspense>
+      )).toThrow('Suspense requires a `rid` without')
+
+      await setTimeout(0)
+    }
+  )
+
   test('streams AutoSuspense from an automatic scope', async () => {
     const result = await text(
       renderToStream((rid) =>

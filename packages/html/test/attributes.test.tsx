@@ -90,6 +90,28 @@ describe('Attributes', () => {
     )
   })
 
+  test.each(['a>b', 'a b=c', 'a/b', 'a"b', ''])('skips the invalid name %j', (name) => {
+    for (const value of ['a', 1, true, new Date(0), {}]) {
+      expect(<div {...{ [name]: value }} id="a" />).toBe('<div id="a"></div>')
+    }
+  })
+
+  test('accepts names used by client side libraries', () => {
+    const attributes = {
+      '@click.prevent': 'a',
+      ':class': 'b',
+      'x-on:keyup.enter': 'c',
+      'hx-on::after-request': 'd',
+      '[value]': 'e',
+      '(click)': 'f',
+      '#ref': true
+    }
+
+    expect(<div {...attributes} />).toBe(
+      '<div @click.prevent="a" :class="b" x-on:keyup.enter="c" hx-on::after-request="d" [value]="e" (click)="f" #ref></div>'
+    )
+  })
+
   test('Popover', () => {
     expect(<div popover="auto"></div>).toMatchInlineSnapshot(
       `"<div popover="auto"></div>"`

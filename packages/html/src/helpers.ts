@@ -2,6 +2,15 @@ import type { Children } from './index.js'
 
 const CAMEL_REGEX = /[a-z][A-Z]/
 
+// Like React, invalid tag names throw, as there is no element to render without one, and
+// invalid attributes are skipped. React also warns about the latter in development, which
+// this runtime cannot detect. Invalid style properties are skipped as well.
+//
+// Only checked on cache misses.
+const TAG_NAME_REGEX = /^[a-z][^\s"'<>/=\0]*$/i
+const INVALID_ATTRIBUTE_REGEX = /[\s"'<>/=\0]/
+const INVALID_STYLE_REGEX = /["&:;{}]/
+
 /**
  * Returns true if the character at the given index is an uppercase character.
  *
@@ -135,11 +144,17 @@ const STYLE_CACHE = new Map<string, string>()
  * Returns the cached {@linkcode TagParts} of a tag name.
  *
  * @param name The tag name.
+ * @returns The parts, or `null` if the name is not a valid tag name.
  */
-export function tagParts(name: string): TagParts {
+export function tagParts(name: string): TagParts | null {
   let parts = TAG_CACHE.get(name)
 
   if (parts === undefined) {
+    // `<tag of={name}>` may receive any value at runtime.
+    if (typeof name !== 'string' || !TAG_NAME_REGEX.test(name)) {
+      return null
+    }
+
     parts = {
       open: '<' + name,
       bare: '<' + name + '>',
@@ -159,11 +174,16 @@ export function tagParts(name: string): TagParts {
  * Returns the cached ` key="` prefix of an attribute.
  *
  * @param key The attribute name.
+ * @returns The prefix, or `null` if the attribute must be skipped.
  */
-export function attributePrefix(key: string): string {
+export function attributePrefix(key: string): string | null {
   let prefix = ATTRIBUTE_CACHE.get(key)
 
   if (prefix === undefined) {
+    if (key === '' || INVALID_ATTRIBUTE_REGEX.test(key)) {
+      return null
+    }
+
     prefix = ' ' + key + '="'
 
     if (ATTRIBUTE_CACHE.size < CACHE_LIMIT) {
@@ -178,11 +198,16 @@ export function attributePrefix(key: string): string {
  * Returns the cached css property name of a style object key.
  *
  * @param key The style object key.
+ * @returns The property name, or `null` if the declaration must be skipped.
  */
-export function styleProperty(key: string): string {
+export function styleProperty(key: string): string | null {
   let property = STYLE_CACHE.get(key)
 
   if (property === undefined) {
+    if (key === '' || INVALID_STYLE_REGEX.test(key)) {
+      return null
+    }
+
     // Custom properties are case sensitive and must be kept as written.
     property = key.startsWith('--') ? key : toKebabCase(key)
 
@@ -206,6 +231,24 @@ export function isThenable(value: unknown): value is PromiseLike<Children> {
     'then' in value &&
     typeof value.then === 'function'
   )
+}
+
+function noop() {}
+
+/**
+ * Handles the rejection of contents that will not be rendered.
+ *
+ * Children start running before their parent. If the parent throws, nothing else waits
+ * for them and their failure would be an unhandled rejection.
+ *
+ * @param content The contents to ignore.
+ */
+export function ignoreRejections(content: unknown): void {
+  if (Array.isArray(content)) {
+    content.forEach(ignoreRejections)
+  } else if (isThenable(content)) {
+    content.then(noop, noop)
+  }
 }
 
 /**

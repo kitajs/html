@@ -1,7 +1,7 @@
 import { AsyncLocalStorage } from 'node:async_hooks'
 import { PassThrough, Readable } from 'node:stream'
 import { setImmediate } from 'node:timers'
-import { isThenable } from './helpers.js'
+import { ignoreRejections, isThenable } from './helpers.js'
 import type { Children } from './index.js'
 import { contentsToString, contentToString } from './index.js'
 
@@ -125,6 +125,9 @@ export function runWithAutoSuspense<R>(rid: number | string, callback: () => R):
 }
 
 function noop() {}
+
+/** Characters that do not work in the ids and selectors built from a `rid`. */
+const INVALID_RID_REGEX = /["&<>\\\x00-\x1f]/
 
 /**
  * Creates the state shared by every boundary of a request.
@@ -322,6 +325,16 @@ export function Suspense(props: SuspenseProps): JSX.Element {
 
   if (!props.rid && props.rid !== 0) {
     throw new Error('Suspense requires a truthy `rid` to be specified.')
+  }
+
+  // Anything but a number is converted to a string.
+  if (typeof props.rid !== 'number' && INVALID_RID_REGEX.test(props.rid)) {
+    ignoreRejections(children)
+    ignoreRejections(props.fallback)
+
+    throw new Error(
+      'Suspense requires a `rid` without double quotes, ampersands, angle brackets, backslashes or control characters.'
+    )
   }
 
   let data = SuspenseRoot.requests.get(props.rid)

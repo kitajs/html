@@ -57,6 +57,19 @@ describe('Style', () => {
     )
   })
 
+  test.each(['a"b', '--a"', 'a:b;c', 'a&#58b', ''])(
+    'skips the invalid property %j',
+    (key) => {
+      expect(styleToString({ [key]: 'x', color: 'red' })).toBe('color:red;')
+    }
+  )
+
+  test('escapes quotes of non string values', () => {
+    expect(styleToString({ fontFamily: ['"Fira Code"', 'monospace'] })).toBe(
+      'font-family:&#34;Fira Code&#34;,monospace;'
+    )
+  })
+
   test('Weird values', () => {
     expect(
       styleToString({

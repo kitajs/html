@@ -106,9 +106,9 @@ function handleStreamHtml(
     return
   }
 
-  // Content-length is optional as long as the connection is closed after the response is done.
-  // https://www.rfc-editor.org/rfc/rfc7230#section-3.3.3
-  response.type('text/html; charset=utf-8').setHeader('transfer-encoding', 'chunked')
+  // Node adds `transfer-encoding: chunked` to responses without a content-length. Setting it
+  // here would require removing it on errors, which disables it for the error response.
+  response.type('text/html; charset=utf-8')
 
   // The socket closes before stream completion only when the client disconnects.
   response.req.socket.once('close', abortClosedResponse)
@@ -129,7 +129,19 @@ function handleStreamHtml(
       return
     }
 
-    response.status(500).end(error instanceof Error ? error.message : String(error))
+    // The error handler may render again with the same request ID, so it must not find the
+    // state of the failed page.
+    clearAbortHandler()
+    abortSuspenseRequest(response.req.id, requestData)
+
+    // The error handler decides the format of its own response.
+    response.removeHeader('content-type')
+
+    // Same as `res.render()`, Express keeps the `next` of the current router here. It
+    // would skip to another route if it received a falsy value, 'route' or 'router'.
+    response.req.next!(
+      typeof error === 'object' && error !== null ? error : new Error(String(error))
+    )
   })
 
   stream.pipe(response)

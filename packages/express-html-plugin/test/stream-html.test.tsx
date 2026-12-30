@@ -8,7 +8,7 @@ import {
 import express from 'express'
 import { JSDOM } from 'jsdom'
 import { setTimeout } from 'node:timers/promises'
-import { afterEach, describe, expect, test } from 'vitest'
+import { afterEach, describe, expect, test, vi } from 'vitest'
 import { expressKitaHtml } from '../src'
 import { getServerUrl, startServer } from './server'
 
@@ -424,6 +424,102 @@ describe('Suspense', () => {
         safeSuspenseScript +
         '<template id="N:req-1:1" data-sr><div>3</div></template><script id="S:req-1:1" data-ss>$KITA_RC("req-1:1")</script>'
     )
+  })
+
+  test.each(['app', 'router'])(
+    'errors before the first chunk reach the %s error handler',
+    async (owner) => {
+      const app = express()
+      const router = express.Router()
+      app.use(expressKitaHtml())
+
+      router.get('/', (req, res) => {
+        const boundary = (
+          <Suspense rid={req.id} fallback={<div>1</div>}>
+            <SleepForMs ms={1} />
+          </Suspense>
+        )
+
+        res.html(Promise.reject(new Error(`failed ${boundary}`)))
+      })
+
+      const handler: express.ErrorRequestHandler = (error, _req, res, _next) => {
+        res.status(418).json({ message: error.message })
+      }
+
+      if (owner === 'router') router.use(handler)
+      app.use(router)
+      if (owner === 'app') app.use(handler)
+
+      await using server = await startServer(app)
+      const res = await fetch(`${getServerUrl(server)}/`)
+
+      expect(res.status).toBe(418)
+      expect(res.headers.get('content-type')).toBe('application/json; charset=utf-8')
+      expect((await res.json()).message).toContain('failed')
+
+      await vi.waitFor(() => expect(SuspenseRoot.requests.size).toBe(0))
+    }
+  )
+
+  // Express continues to the next route instead of failing when it receives these values.
+  test.each([undefined, null, '', 'route', 'router'])(
+    'rejecting with %j reaches the error handler',
+    async (reason) => {
+      const app = express()
+      app.use(expressKitaHtml())
+
+      app.get('/', (req, res) => {
+        const boundary = (
+          <Suspense rid={req.id} fallback="1">
+            <SleepForMs ms={1} />
+          </Suspense>
+        )
+
+        res.html(Promise.resolve(boundary).then(() => Promise.reject(reason)))
+      })
+
+      app.use((_req, res) => void res.send('next route'))
+      app.use(((error, _req, res, _next) => {
+        res.status(500).send(`handled ${error.message}`)
+      }) as express.ErrorRequestHandler)
+
+      await using server = await startServer(app)
+      const res = await fetch(`${getServerUrl(server)}/`)
+
+      expect(res.status).toBe(500)
+      expect(await res.text()).toBe(`handled ${reason}`)
+    }
+  )
+
+  test('error handlers can render without content from the failed page', async () => {
+    const app = express()
+    app.use(expressKitaHtml())
+
+    app.get('/', (req, res) => {
+      const boundaries = (
+        <>
+          <Suspense rid={req.id} fallback="1">
+            {Promise.resolve('resolved')}
+          </Suspense>
+          <Suspense rid={req.id} fallback="2">
+            <SleepForMs ms={1}>late</SleepForMs>
+          </Suspense>
+        </>
+      )
+
+      res.html(setTimeout(5).then(() => Promise.reject(new Error(String(boundaries)))))
+    })
+
+    app.use(((_error, _req, res, _next) => {
+      res.status(500).html(<h1>Failed</h1>)
+    }) as express.ErrorRequestHandler)
+
+    await using server = await startServer(app)
+    const res = await fetch(`${getServerUrl(server)}/`)
+
+    expect(res.status).toBe(500)
+    expect(await res.text()).toBe('<h1>Failed</h1>')
   })
 
   test('stream outputs raw html', async () => {
