@@ -164,13 +164,17 @@ describe('renderToStream', () => {
     ).toContain('<div>loaded</div>')
   })
 
-  // The rejected children also prove that no unhandled rejection is left behind, which
+  // The rejected children and fallback also prove that no unhandled rejection is left behind, which
   // vitest reports as a failure.
   test.each(['a"b', 'a<b', 'a>b', 'a&b', 'a\\b', 'a\nb'])(
     'rejects the invalid request id %j',
     async (rid) => {
       expect(() => (
-        <Suspense rid={rid} fallback="loading" catch="failed">
+        <Suspense
+          rid={rid}
+          fallback={Promise.reject(new Error('fallback failed'))}
+          catch="failed"
+        >
           {Promise.reject(new Error('children failed'))}
         </Suspense>
       )).toThrow('Suspense requires a `rid` without')

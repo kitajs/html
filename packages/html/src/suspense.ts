@@ -328,8 +328,12 @@ export function Suspense(props: SuspenseProps): JSX.Element {
   }
 
   if (typeof props.rid === 'string' && INVALID_RID_REGEX.test(props.rid)) {
-    // The children are already running and no boundary will handle their rejection.
+    // Both are already running and no boundary will handle their rejection.
     children.catch(noop)
+
+    if (isThenable(props.fallback)) {
+      props.fallback.then(noop, noop)
+    }
 
     throw new Error(
       'Suspense requires a `rid` without double quotes, ampersands, angle brackets, backslashes or control characters.'

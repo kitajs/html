@@ -462,6 +462,36 @@ describe('Suspense', () => {
     }
   )
 
+  test('error handlers can render without content from the failed page', async () => {
+    const app = express()
+    app.use(expressKitaHtml())
+
+    app.get('/', (req, res) => {
+      const boundaries = (
+        <>
+          <Suspense rid={req.id} fallback="1">
+            {Promise.resolve('resolved')}
+          </Suspense>
+          <Suspense rid={req.id} fallback="2">
+            <SleepForMs ms={1}>late</SleepForMs>
+          </Suspense>
+        </>
+      )
+
+      res.html(setTimeout(5).then(() => Promise.reject(new Error(String(boundaries)))))
+    })
+
+    app.use(((_error, _req, res, _next) => {
+      res.status(500).html(<h1>Failed</h1>)
+    }) as express.ErrorRequestHandler)
+
+    await using server = await startServer(app)
+    const res = await fetch(`${getServerUrl(server)}/`)
+
+    expect(res.status).toBe(500)
+    expect(await res.text()).toBe('<h1>Failed</h1>')
+  })
+
   test('stream outputs raw html', async () => {
     const app = express()
     app.use(expressKitaHtml())

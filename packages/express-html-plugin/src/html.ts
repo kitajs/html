@@ -129,6 +129,11 @@ function handleStreamHtml(
       return
     }
 
+    // The error handler may render again with the same request ID, so it must not find the
+    // state of the failed page.
+    clearAbortHandler()
+    abortSuspenseRequest(response.req.id, requestData)
+
     // The error handler decides the format of its own response.
     response.removeHeader('content-type')
     response.removeHeader('transfer-encoding')
