@@ -17,6 +17,10 @@
   dir: packages/express-html-plugin
   intents:
     - mighty-clocks-repeat
+'@kitajs/express-html-plugin@5.0.1':
+  dir: packages/express-html-plugin
+  intents:
+    - quiet-tables-shout
 '@kitajs/fastify-html-plugin@5.0.0':
   dir: packages/fastify-html-plugin
   intents:
@@ -136,6 +140,10 @@
   intents:
     - purple-camels-cough
     - quick-roots-wait
+'@kitajs/html@5.0.4':
+  dir: packages/html
+  intents:
+    - smooth-taxis-run
 '@kitajs/nitro-html-plugin@5.0.0':
   dir: packages/nitro-html-plugin
   intents:

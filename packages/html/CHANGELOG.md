@@ -1,5 +1,12 @@
 # @kitajs/html
 
+## 5.0.4
+
+### Patch Changes
+
+- Throw on invalid tag names and Suspense request ids, skip invalid attribute and style
+  property names, and escape quotes in array and object style values
+
 ## 5.0.3
 
 ### Patch Changes
