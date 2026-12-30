@@ -198,14 +198,14 @@ catalogs:
       specifier: ^6.0.1
       version: 6.0.1
     h3:
-      specifier: ^2.1.1
-      version: 2.1.1
+      specifier: ^2.1.2
+      version: 2.1.2
     jsdom:
       specifier: ^31.3.0
       version: 31.3.0
     nitro:
-      specifier: ^3.0.261211-rc
-      version: 3.0.261211-rc
+      specifier: ^3.0.26122300
+      version: 3.0.26122300
     prettier:
       specifier: ^3.10.3
       version: 3.10.3
@@ -276,8 +276,8 @@ importers:
   benchmarks/honojsx:
     dependencies:
       hono:
-        specifier: ^5.0.3
-        version: 5.0.3
+        specifier: ^5.0.5
+        version: 5.0.5
       tslib:
         specifier: 'catalog:'
         version: 2.9.1
@@ -459,7 +459,7 @@ importers:
         version: 26.6.12
       h3:
         specifier: 'catalog:'
-        version: 2.1.1(crossws@0.4.17(srvx@1.0.10))(ocache@0.3.2)
+        version: 2.1.2(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.3)
       tslib:
         specifier: 'catalog:'
         version: 2.9.1
@@ -507,7 +507,7 @@ importers:
         version: 26.6.12
       nitro:
         specifier: 'catalog:'
-        version: 3.0.261211-rc
+        version: 3.0.26122300
       rolldown:
         specifier: 'catalog:'
         version: 1.5.1
@@ -527,14 +527,14 @@ importers:
         specifier: ^4.0.6
         version: 4.0.6(supports-color@8.1.1)
       '@oclif/plugin-help':
-        specifier: ^7.0.13
-        version: 7.0.13
+        specifier: ^7.0.16
+        version: 7.0.16
       '@oclif/plugin-not-found':
-        specifier: ^4.0.8
-        version: 4.0.8(@types/node@26.6.12)
+        specifier: ^4.0.14
+        version: 4.0.14(@types/node@26.6.12)
       '@oclif/plugin-version':
-        specifier: ^3.0.14
-        version: 3.0.14
+        specifier: ^3.0.17
+        version: 3.0.17
       '@oclif/plugin-warn-if-update-available':
         specifier: ^4.0.5
         version: 4.0.5(supports-color@8.1.1)
@@ -576,8 +576,8 @@ importers:
         specifier: workspace:^
         version: link:../ts-html-plugin
       '@rsbuild/plugin-sass':
-        specifier: ^2.1.0
-        version: 2.1.0(@rsbuild/core@2.3.10(core-js@3.42.0))
+        specifier: ^2.1.1
+        version: 2.1.1(@rsbuild/core@2.3.10(core-js@3.42.0))
       '@rspress/core':
         specifier: ^2.2.0
         version: 2.2.0(@rspack/core@2.3.7(@swc/helpers@0.5.24))(core-js@3.42.0)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@8.1.1))(supports-color@8.1.1)
@@ -745,7 +745,7 @@ importers:
         version: 5.1.2(vitest@5.1.2)
       h3:
         specifier: 'catalog:'
-        version: 2.1.1(crossws@0.4.17(srvx@1.0.10))(ocache@0.3.2)
+        version: 2.1.2(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.3)
       jsdom:
         specifier: 'catalog:'
         version: 31.3.0
@@ -816,7 +816,7 @@ importers:
         version: 5.1.2(vitest@5.1.2)
       nitro:
         specifier: 'catalog:'
-        version: 3.0.261211-rc
+        version: 3.0.26122300
       rolldown:
         specifier: 'catalog:'
         version: 1.5.1
@@ -1598,16 +1598,16 @@ packages:
     resolution: {integrity: sha512-TCdtU3jMG2OJPTIUu9a4qpG/CW6t0ymbk4/GdLfc/o2455AhdYJphIaIpNe772xFhcqceVDg1kWUB5lacDaw2w==}
     engines: {node: '>=22.0.0'}
 
-  '@oclif/plugin-help@7.0.13':
-    resolution: {integrity: sha512-JhT03ovbzGfQ+E/v75MDToDQHJxr6aFXxy8z9BGxaaBGg8v/YCT3peg+XQkvuf3InMaugGqq5vxxXx8V6zE0BA==}
+  '@oclif/plugin-help@7.0.16':
+    resolution: {integrity: sha512-wVbeYWfBsv6Oe5+pVEweVMHUiaY0BN98liGQcV0wXsU2CaNC0M2ne3LJazqoCoUeeE8ZN5NrfVKX6S9HdyhO0w==}
     engines: {node: '>=22.0.0'}
 
-  '@oclif/plugin-not-found@4.0.8':
-    resolution: {integrity: sha512-VnDgyZ5Nl2krHjdnnkbAnLvJsDQD+vT2qspSbN+UO8pIC66y9aIHcRKF1kNz699Bat5dU3UUK4bV8d02d31GZw==}
+  '@oclif/plugin-not-found@4.0.14':
+    resolution: {integrity: sha512-T2H4AxrORlHE9HBI9MQMUIQE/2uN2I30Xvs+dElZuMIYdG3If2basKqlLaJLOTzy7lpMlIPThXUd6Mbb/hHxBQ==}
     engines: {node: '>=22.0.0'}
 
-  '@oclif/plugin-version@3.0.14':
-    resolution: {integrity: sha512-aObcBVukZjUZOH9sI9GtVhG1MjDQa1pdQzOppTpEnLtMeHpRbyQxBf2RXL+2FCsU6LKafShqA0vfT4lm/LJpPQ==}
+  '@oclif/plugin-version@3.0.17':
+    resolution: {integrity: sha512-ATc1c82ArcALX9R/660ZGhboImn8S8cURwV6dc6aHmZirkPZDyUaLUekoOr5s+S1Uj5zsk5zJuAm0iJt0SqB/g==}
     engines: {node: '>=22.0.0'}
 
   '@oclif/plugin-warn-if-update-available@4.0.5':
@@ -1866,8 +1866,8 @@ packages:
     peerDependencies:
       '@rsbuild/core': 1.x
 
-  '@rsbuild/plugin-sass@2.1.0':
-    resolution: {integrity: sha512-VPVmjtDIw9AuYOPkpmf6w2dXdKlXvK47Sis+JUw1yxZCdOKNQe/T8YdqnQ1gOLBnfIu3eKAS0d/yzxfjD/zJcw==}
+  '@rsbuild/plugin-sass@2.1.1':
+    resolution: {integrity: sha512-nzhGKKt8COeRWE7tOpTcxudV+jH6De1+T9zTDKQfQrc6xNjawnu1wFkIMblzcQ3I/UGByxamXCyRR73uQYLtuw==}
     peerDependencies:
       '@rsbuild/core': ^2.0.0
     peerDependenciesMeta:
@@ -3055,8 +3055,8 @@ packages:
     resolution: {integrity: sha512-oJFNDJg3kTPwAD1cNn2+WmUq4wFoo09npc3Ydf1D7ED4smRiWrsKnaLxykrTWgyGEcusc87P5dxlAleol9kpkg==}
     engines: {node: '>=20.19.0'}
 
-  env-runner@0.3.11:
-    resolution: {integrity: sha512-jKG29hxqGrL9ktunIwmt9aHbP3n995DGUY1KyXS7iGYFoD/yDdpc2CjJt6remFI3x2H1JOmBBMo0KXxjEQ2G6g==}
+  env-runner@0.3.15:
+    resolution: {integrity: sha512-5BDKWx8imeh01y6xqKfuXKoWY3/gtXCYUPIi7RwTd/p0euaLoY3xICjQWKxmMd3nvledRvKKjFxT9HbYvmgSnQ==}
     hasBin: true
 
   error-stack-parser@2.1.4:
@@ -3352,8 +3352,8 @@ packages:
     resolution: {integrity: sha512-5v6yZd4JK3eMI3FqqCouswVqwugaA9r4dNZB1wwcmrD02QkV5H0y7XBQW8QwQqEaZY1pM9aqORSORhJRdNK44Q==}
     engines: {node: '>=6.0'}
 
-  h3@2.1.1:
-    resolution: {integrity: sha512-yRUnPlR5YTaEjF7QMv1EupeJK8AiWot2VVyIJzMM/7dgdEvWGYCD1bDlTfm0o0tglpagRBlQKmnDliLS+0nFmA==}
+  h3@2.1.2:
+    resolution: {integrity: sha512-dg3f8qE/v9U5KORmzTo8uTpp9HdjnQkEfRrEow0V5t4gxzrLJEA1jR2A+XP4CwaVrVsYN36d02JaS/gezHttTA==}
     engines: {node: '>=20.19.0'}
     hasBin: true
     peerDependencies:
@@ -3444,8 +3444,8 @@ packages:
   highlightjs-vue@1.0.0:
     resolution: {integrity: sha512-PDEfEF102G23vHmPhLyPboFCD+BkMGu+GuJe2d9/eH4FsCwvgBpnc9n0pGE+ffKdph38s6foEZiEjdgHdzp+IA==}
 
-  hono@5.0.3:
-    resolution: {integrity: sha512-2xMH6gh8+aX9cAOtx+IflNZIwEHP5tvs7ENACWW07kyAIAdSqKl3XkfcTvZLfIgmAuPvhOSVcCW6toMOMpHANw==}
+  hono@5.0.5:
+    resolution: {integrity: sha512-mvf36xYOsOlniL5LK7y1wyFKoF3YjoMDn82/IXNgTsYy9XXkpgr3/sfasrgo+ezNMwFjdS9uTOIjiHvtSztumw==}
     engines: {node: '>=22.12.0'}
 
   hookable@6.1.2:
@@ -4344,8 +4344,8 @@ packages:
     resolution: {integrity: sha512-NMPBRMJgiQHjbd8phG3Vebdx4kZ1H121rbl5IkMqeOsahptB9BKo/d7oJ3zTXqTgagn2bWlNSXkh0QUGM31RYg==}
     engines: {node: '>=18'}
 
-  nitro@3.0.261211-rc:
-    resolution: {integrity: sha512-10t9Y/hRS+Cs6mb6fz8JSfF2K6fcRnQHec7vJFKv5wcVgpJghO/TA1gZkrSH4QjKsGr3ZNmuE9iUvaejPggdjg==}
+  nitro@3.0.26122300:
+    resolution: {integrity: sha512-VSoemesx9g+tH+/HjroMywLaBc8XEBoQf3GKKf4r/ihlxM2OfBnIhVXl9Yj3LpTj2qvgufd3DLDB/OOEJ2oavQ==}
     engines: {node: '>=22.22.0'}
     hasBin: true
 
@@ -4379,8 +4379,8 @@ packages:
     resolution: {integrity: sha512-5vvB5+W7ePv+p3uqxi+RcW1XAzLW0/hxt3/4X4Lc4qHudzOhmBiBwOY6DRob4WnanAEGvNcLjF+KNOufrUoEQw==}
     engines: {node: '>=12.20.0'}
 
-  ocache@0.3.2:
-    resolution: {integrity: sha512-wu82jmgyoORtWMBZy6PvyJ8dBhtaOOhCwfRnSKBRbnSLht/RqNUs5WUzOxw5/IikJLMC9e+s1ReReZm4XbrNoQ==}
+  ocache@0.3.3:
+    resolution: {integrity: sha512-FvttiASZtEWuRBKMcue1N1bOPzgBmlZ3Y1ZWgqKg+gEyYuiRQQe4Sf81G86dXCp+wNHFd9iVeWvhZn4iv8McOw==}
 
   on-exit-leak-free@2.1.2:
     resolution: {integrity: sha512-0eJJY6hXLGf1udHwfNftBqH+g73EU4B504nZeKpz1sYRKafAghwxEJunB2O7rDZkL4PGfsMVnTXZ2EjibbqcsA==}
@@ -5163,8 +5163,8 @@ packages:
   sprintf-js@1.0.3:
     resolution: {integrity: sha512-D9cPgkvLlV3t3IzL0D0YLvGA9Ahk4PcvVwUbN0dSGr1aP0Nrt4AEnTUbuGvquEC0mA64Gqt1fzirlRs5ibXx8g==}
 
-  srvx@1.0.10:
-    resolution: {integrity: sha512-3kIzb8RHaNTTuQEy/9hgh/UQudSzqYP6kZzyzBBULm1D4kGbgBU867Q/2kCfWS0X3GZuVEgmOKcY0nAXXBePXg==}
+  srvx@1.0.11:
+    resolution: {integrity: sha512-EiQ9BorpHby+cp3qjYhQ/zIV4TYW7MrFqj20c64nkpScOpSC5Vx66kvmonm61q4oWm3dlk94KpWFntbo9sLVmg==}
     engines: {node: '>=20.16.0'}
     hasBin: true
 
@@ -6406,11 +6406,11 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@oclif/plugin-help@7.0.13':
+  '@oclif/plugin-help@7.0.16':
     dependencies:
       '@oclif/core': 5.1.18
 
-  '@oclif/plugin-not-found@4.0.8(@types/node@26.6.12)':
+  '@oclif/plugin-not-found@4.0.14(@types/node@26.6.12)':
     dependencies:
       '@inquirer/prompts': 7.10.1(@types/node@26.6.12)
       '@oclif/core': 5.1.18
@@ -6419,7 +6419,7 @@ snapshots:
     transitivePeerDependencies:
       - '@types/node'
 
-  '@oclif/plugin-version@3.0.14':
+  '@oclif/plugin-version@3.0.17':
     dependencies:
       '@oclif/core': 5.1.18
       ansis: 3.17.0
@@ -6620,7 +6620,7 @@ snapshots:
       reduce-configs: 1.1.2
       sass-embedded: 1.109.0
 
-  '@rsbuild/plugin-sass@2.1.0(@rsbuild/core@2.3.10(core-js@3.42.0))':
+  '@rsbuild/plugin-sass@2.1.1(@rsbuild/core@2.3.10(core-js@3.42.0))':
     dependencies:
       deepmerge: 4.3.1
       loader-utils: 2.0.4
@@ -7693,9 +7693,9 @@ snapshots:
       shebang-command: 2.0.0
       which: 2.0.2
 
-  crossws@0.4.17(srvx@1.0.10):
+  crossws@0.4.17(srvx@1.0.11):
     optionalDependencies:
-      srvx: 1.0.10
+      srvx: 1.0.11
 
   csstype@3.2.4: {}
 
@@ -7820,10 +7820,10 @@ snapshots:
 
   entities@9.0.0: {}
 
-  env-runner@0.3.11:
+  env-runner@0.3.15:
     dependencies:
-      crossws: 0.4.17(srvx@1.0.10)
-      srvx: 1.0.10
+      crossws: 0.4.17(srvx@1.0.11)
+      srvx: 1.0.11
 
   error-stack-parser@2.1.4:
     dependencies:
@@ -8190,13 +8190,13 @@ snapshots:
       section-matter: 1.0.0
       strip-bom-string: 1.0.0
 
-  h3@2.1.1(crossws@0.4.17(srvx@1.0.10))(ocache@0.3.2):
+  h3@2.1.2(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.3):
     dependencies:
       rou3: 1.0.0
-      srvx: 1.0.10
+      srvx: 1.0.11
     optionalDependencies:
-      crossws: 0.4.17(srvx@1.0.10)
-      ocache: 0.3.2
+      crossws: 0.4.17(srvx@1.0.11)
+      ocache: 0.3.3
 
   has-flag@4.0.0: {}
 
@@ -8381,7 +8381,7 @@ snapshots:
 
   highlightjs-vue@1.0.0: {}
 
-  hono@5.0.3: {}
+  hono@5.0.5: {}
 
   hookable@6.1.2: {}
 
@@ -9737,14 +9737,14 @@ snapshots:
     dependencies:
       content-type: 2.1.0
 
-  nitro@3.0.261211-rc:
+  nitro@3.0.26122300:
     dependencies:
-      crossws: 0.4.17(srvx@1.0.10)
-      env-runner: 0.3.11
-      h3: 2.1.1(crossws@0.4.17(srvx@1.0.10))(ocache@0.3.2)
-      ocache: 0.3.2
+      crossws: 0.4.17(srvx@1.0.11)
+      env-runner: 0.3.15
+      h3: 2.1.2(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.3)
+      ocache: 0.3.3
       rou3: 1.0.0
-      srvx: 1.0.10
+      srvx: 1.0.11
 
   node-addon-api@7.1.1:
     optional: true
@@ -9763,7 +9763,7 @@ snapshots:
 
   obug@3.0.0: {}
 
-  ocache@0.3.2: {}
+  ocache@0.3.3: {}
 
   on-exit-leak-free@2.1.2: {}
 
@@ -10718,7 +10718,7 @@ snapshots:
 
   sprintf-js@1.0.3: {}
 
-  srvx@1.0.10: {}
+  srvx@1.0.11: {}
 
   stack-trace@1.0.0-pre2: {}
 

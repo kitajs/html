@@ -14,7 +14,7 @@
     "@kitajs/html": "workspace:^",
     "@kitajs/nitro-html-plugin": "workspace:^",
     "@kitajs/ts-html-plugin": "workspace:^",
-    "@rsbuild/plugin-sass": "^2.1.0",
+    "@rsbuild/plugin-sass": "^2.1.1",
     "@rspress/core": "^2.2.0",
     "@rspress/plugin-client-redirects": "^2.2.0",
     "@rspress/plugin-sitemap": "^2.2.0",
