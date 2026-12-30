@@ -1,5 +1,11 @@
 # @kitajs/express-html-plugin
 
+## 5.0.1
+
+### Patch Changes
+
+- Pass streaming errors to the Express error handler when the response has not started
+
 ## 5.0.0
 
 ### Major Changes
