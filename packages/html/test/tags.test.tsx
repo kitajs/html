@@ -45,6 +45,15 @@ describe('Tags', () => {
     ).toMatchInlineSnapshot(`"<div attr> </div>"`)
   })
 
+  test.each(['a b', 'a/b', 'a>b', '1a', '!--', '', undefined, ['a']])(
+    'rejects the invalid tag name %j',
+    (name) => {
+      expect(() => <tag of={name as string} />).toThrow('Invalid tag name')
+      // Rejected names must not be cached as valid.
+      expect(() => <tag of={name as string} />).toThrow('Invalid tag name')
+    }
+  )
+
   test('custom void tag', () => {
     expect(<tag of="link" attr />).toMatchInlineSnapshot(`"<link attr/>"`)
 

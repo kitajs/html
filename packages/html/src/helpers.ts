@@ -2,6 +2,15 @@ import type { Children } from './index.js'
 
 const CAMEL_REGEX = /[a-z][A-Z]/
 
+// Like React, invalid tag names throw, as there is no element to render without one, and
+// invalid attributes are skipped. React also warns about the latter in development, which
+// this runtime cannot detect. Invalid style properties are skipped as well.
+//
+// Only checked on cache misses.
+const TAG_NAME_REGEX = /^[a-z][^\s"'<>/=\0]*$/i
+const INVALID_ATTRIBUTE_REGEX = /[\s"'<>/=\0]/
+const INVALID_STYLE_REGEX = /["&:;{}]/
+
 /**
  * Returns true if the character at the given index is an uppercase character.
  *
@@ -135,11 +144,19 @@ const STYLE_CACHE = new Map<string, string>()
  * Returns the cached {@linkcode TagParts} of a tag name.
  *
  * @param name The tag name.
+ * @throws If the name is not a valid tag name.
  */
 export function tagParts(name: string): TagParts {
   let parts = TAG_CACHE.get(name)
 
   if (parts === undefined) {
+    // `<tag of={name}>` may receive any value at runtime, so keep it out of the message.
+    if (typeof name !== 'string' || !TAG_NAME_REGEX.test(name)) {
+      throw new Error(
+        'Invalid tag name. It must start with a letter and have no spaces, quotes, angle brackets, slashes or equal signs.'
+      )
+    }
+
     parts = {
       open: '<' + name,
       bare: '<' + name + '>',
@@ -159,11 +176,16 @@ export function tagParts(name: string): TagParts {
  * Returns the cached ` key="` prefix of an attribute.
  *
  * @param key The attribute name.
+ * @returns The prefix, or `null` if the attribute must be skipped.
  */
-export function attributePrefix(key: string): string {
+export function attributePrefix(key: string): string | null {
   let prefix = ATTRIBUTE_CACHE.get(key)
 
   if (prefix === undefined) {
+    if (key === '' || INVALID_ATTRIBUTE_REGEX.test(key)) {
+      return null
+    }
+
     prefix = ' ' + key + '="'
 
     if (ATTRIBUTE_CACHE.size < CACHE_LIMIT) {
@@ -178,11 +200,16 @@ export function attributePrefix(key: string): string {
  * Returns the cached css property name of a style object key.
  *
  * @param key The style object key.
+ * @returns The property name, or `null` if the declaration must be skipped.
  */
-export function styleProperty(key: string): string {
+export function styleProperty(key: string): string | null {
   let property = STYLE_CACHE.get(key)
 
   if (property === undefined) {
+    if (key === '' || INVALID_STYLE_REGEX.test(key)) {
+      return null
+    }
+
     // Custom properties are case sensitive and must be kept as written.
     property = key.startsWith('--') ? key : toKebabCase(key)
 

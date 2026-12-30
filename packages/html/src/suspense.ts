@@ -126,6 +126,9 @@ export function runWithAutoSuspense<R>(rid: number | string, callback: () => R):
 
 function noop() {}
 
+/** Characters that do not work in the ids and selectors built from a `rid`. */
+const INVALID_RID_REGEX = /["&<>\\\x00-\x1f]/
+
 /**
  * Creates the state shared by every boundary of a request.
  *
@@ -322,6 +325,15 @@ export function Suspense(props: SuspenseProps): JSX.Element {
 
   if (!props.rid && props.rid !== 0) {
     throw new Error('Suspense requires a truthy `rid` to be specified.')
+  }
+
+  if (typeof props.rid === 'string' && INVALID_RID_REGEX.test(props.rid)) {
+    // The children are already running and no boundary will handle their rejection.
+    children.catch(noop)
+
+    throw new Error(
+      'Suspense requires a `rid` without double quotes, ampersands, angle brackets, backslashes or control characters.'
+    )
   }
 
   let data = SuspenseRoot.requests.get(props.rid)

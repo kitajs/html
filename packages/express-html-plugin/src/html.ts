@@ -129,7 +129,12 @@ function handleStreamHtml(
       return
     }
 
-    response.status(500).end(error instanceof Error ? error.message : String(error))
+    // The error handler decides the format of its own response.
+    response.removeHeader('content-type')
+    response.removeHeader('transfer-encoding')
+
+    // Same as `res.render()`, Express keeps the `next` of the current router here.
+    response.req.next!(error)
   })
 
   stream.pipe(response)

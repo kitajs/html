@@ -142,11 +142,17 @@ export function styleToString(this: void, style: object | string): string {
       continue
     }
 
-    // Only needs escaping when the value is a string.
+    const property = styleProperty(key)
+
+    if (property === null) {
+      continue
+    }
+
+    // Arrays and objects may also contain quotes after being converted to a string.
     result +=
-      styleProperty(key) +
+      property +
       ':' +
-      (typeof value === 'string' ? escapeQuotes(value) : value.toString()) +
+      (typeof value === 'number' ? value : escapeQuotes(value.toString())) +
       ';'
   }
 
@@ -164,7 +170,13 @@ export function styleToString(this: void, style: object | string): string {
 function attributeToString(key: string, value: any, attributes: any): string {
   // Most attributes are strings, and only these names treat a string differently.
   if (typeof value === 'string' && key !== 'className' && key !== 'attrs') {
-    return attributePrefix(key) + escapeQuotes(value) + '"'
+    const prefix = attributePrefix(key)
+
+    if (prefix === null) {
+      return ''
+    }
+
+    return prefix + escapeQuotes(value) + '"'
   }
 
   if (value === null || value === undefined) {
@@ -192,9 +204,15 @@ function attributeToString(key: string, value: any, attributes: any): string {
     return typeof value === 'string' ? ' ' + value : attributesToString(value)
   }
 
+  const prefix = attributePrefix(key)
+
+  if (prefix === null) {
+    return ''
+  }
+
   switch (typeof value) {
     case 'string':
-      return attributePrefix(key) + escapeQuotes(value) + '"'
+      return prefix + escapeQuotes(value) + '"'
 
     case 'boolean':
       // Only add the attribute if the value is true.
@@ -203,12 +221,12 @@ function attributeToString(key: string, value: any, attributes: any): string {
     case 'object':
       // Dates are always safe
       if (value instanceof Date) {
-        return attributePrefix(key) + value.toISOString() + '"'
+        return prefix + value.toISOString() + '"'
       }
 
       // The object may have a overridden toString method.
       // Which results in a non escaped string.
-      return attributePrefix(key) + escapeQuotes(value.toString()) + '"'
+      return prefix + escapeQuotes(value.toString()) + '"'
 
     // The source of a function is never a working handler and may contain quotes
     // that end the attribute early.
@@ -218,7 +236,7 @@ function attributeToString(key: string, value: any, attributes: any): string {
       )
 
     default:
-      return attributePrefix(key) + value + '"'
+      return prefix + value + '"'
   }
 }
 
