@@ -1,7 +1,7 @@
 import { AsyncLocalStorage } from 'node:async_hooks'
 import { PassThrough, Readable } from 'node:stream'
 import { setImmediate } from 'node:timers'
-import { isThenable } from './helpers.js'
+import { ignoreRejections, isThenable } from './helpers.js'
 import type { Children } from './index.js'
 import { contentsToString, contentToString } from './index.js'
 
@@ -327,13 +327,10 @@ export function Suspense(props: SuspenseProps): JSX.Element {
     throw new Error('Suspense requires a truthy `rid` to be specified.')
   }
 
-  if (typeof props.rid === 'string' && INVALID_RID_REGEX.test(props.rid)) {
-    // Both are already running and no boundary will handle their rejection.
-    children.catch(noop)
-
-    if (isThenable(props.fallback)) {
-      props.fallback.then(noop, noop)
-    }
+  // Anything but a number is converted to a string.
+  if (typeof props.rid !== 'number' && INVALID_RID_REGEX.test(props.rid)) {
+    ignoreRejections(children)
+    ignoreRejections(props.fallback)
 
     throw new Error(
       'Suspense requires a `rid` without double quotes, ampersands, angle brackets, backslashes or control characters.'

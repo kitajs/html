@@ -1,3 +1,4 @@
+import { setTimeout } from 'node:timers/promises'
 import { describe, expect, test } from 'vitest'
 
 describe('Tags', () => {
@@ -53,6 +54,21 @@ describe('Tags', () => {
       expect(() => <tag of={name as string} />).toThrow('Invalid tag name')
     }
   )
+
+  // Vitest fails on unhandled rejections.
+  test('invalid tag names handle the rejection of pending children', async () => {
+    const reject = () => Promise.reject(new Error('child failed'))
+
+    expect(() => <tag of="a b">{reject()}</tag>).toThrow('Invalid tag name')
+    expect(() => (
+      <tag of="a b">
+        {reject()}
+        {[reject()]}
+      </tag>
+    )).toThrow('Invalid tag name')
+
+    await setTimeout(0)
+  })
 
   test('custom void tag', () => {
     expect(<tag of="link" attr />).toMatchInlineSnapshot(`"<link attr/>"`)

@@ -6,6 +6,7 @@ import './jsx.js'
 import {
   attributePrefix,
   escapeQuotes,
+  ignoreRejections,
   isThenable,
   isVoidElement,
   joinClasses,
@@ -152,7 +153,7 @@ export function styleToString(this: void, style: object | string): string {
     result +=
       property +
       ':' +
-      (typeof value === 'number' ? value : escapeQuotes(value.toString())) +
+      (typeof value === 'number' ? value : escapeQuotes(String(value))) +
       ';'
   }
 
@@ -226,7 +227,7 @@ function attributeToString(key: string, value: any, attributes: any): string {
 
       // The object may have a overridden toString method.
       // Which results in a non escaped string.
-      return prefix + escapeQuotes(value.toString()) + '"'
+      return prefix + escapeQuotes(String(value)) + '"'
 
     // The source of a function is never a working handler and may contain quotes
     // that end the attribute early.
@@ -399,6 +400,14 @@ function renderTag(
   safe: boolean | undefined
 ): JSX.Element {
   const tag = tagParts(name)
+
+  if (tag === null) {
+    ignoreRejections(children)
+
+    throw new Error(
+      'Invalid tag name. It must start with a letter and have no spaces, quotes, angle brackets, slashes or equal signs.'
+    )
+  }
 
   // Empty children only matter for void elements, others render the same either way.
   if (

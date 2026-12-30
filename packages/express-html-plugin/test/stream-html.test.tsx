@@ -462,6 +462,36 @@ describe('Suspense', () => {
     }
   )
 
+  // Express continues to the next route instead of failing when it receives these values.
+  test.each([undefined, null, '', 'route', 'router'])(
+    'rejecting with %j reaches the error handler',
+    async (reason) => {
+      const app = express()
+      app.use(expressKitaHtml())
+
+      app.get('/', (req, res) => {
+        const boundary = (
+          <Suspense rid={req.id} fallback="1">
+            <SleepForMs ms={1} />
+          </Suspense>
+        )
+
+        res.html(Promise.resolve(boundary).then(() => Promise.reject(reason)))
+      })
+
+      app.use((_req, res) => void res.send('next route'))
+      app.use(((error, _req, res, _next) => {
+        res.status(500).send(`handled ${error.message}`)
+      }) as express.ErrorRequestHandler)
+
+      await using server = await startServer(app)
+      const res = await fetch(`${getServerUrl(server)}/`)
+
+      expect(res.status).toBe(500)
+      expect(await res.text()).toBe(`handled ${reason}`)
+    }
+  )
+
   test('error handlers can render without content from the failed page', async () => {
     const app = express()
     app.use(expressKitaHtml())

@@ -144,17 +144,15 @@ const STYLE_CACHE = new Map<string, string>()
  * Returns the cached {@linkcode TagParts} of a tag name.
  *
  * @param name The tag name.
- * @throws If the name is not a valid tag name.
+ * @returns The parts, or `null` if the name is not a valid tag name.
  */
-export function tagParts(name: string): TagParts {
+export function tagParts(name: string): TagParts | null {
   let parts = TAG_CACHE.get(name)
 
   if (parts === undefined) {
-    // `<tag of={name}>` may receive any value at runtime, so keep it out of the message.
+    // `<tag of={name}>` may receive any value at runtime.
     if (typeof name !== 'string' || !TAG_NAME_REGEX.test(name)) {
-      throw new Error(
-        'Invalid tag name. It must start with a letter and have no spaces, quotes, angle brackets, slashes or equal signs.'
-      )
+      return null
     }
 
     parts = {
@@ -233,6 +231,24 @@ export function isThenable(value: unknown): value is PromiseLike<Children> {
     'then' in value &&
     typeof value.then === 'function'
   )
+}
+
+function noop() {}
+
+/**
+ * Handles the rejection of contents that will not be rendered.
+ *
+ * Children start running before their parent. If the parent throws, nothing else waits
+ * for them and their failure would be an unhandled rejection.
+ *
+ * @param content The contents to ignore.
+ */
+export function ignoreRejections(content: unknown): void {
+  if (Array.isArray(content)) {
+    content.forEach(ignoreRejections)
+  } else if (isThenable(content)) {
+    content.then(noop, noop)
+  }
 }
 
 /**
