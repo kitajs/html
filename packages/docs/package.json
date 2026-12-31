@@ -34,7 +34,7 @@
     "rspress-plugin-file-tree": "^1.0.7",
     "rspress-plugin-og": "^0.0.5",
     "rspress-plugin-reading-time": "^1.0.2",
-    "shiki": "^4.6.1",
+    "shiki": "^4.8.2",
     "typescript": "catalog:ts6",
     "unified": "^11.0.5",
     "unist-util-visit": "^5.2.0"
