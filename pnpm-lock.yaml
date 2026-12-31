@@ -198,14 +198,14 @@ catalogs:
       specifier: ^6.0.1
       version: 6.0.1
     h3:
-      specifier: ^2.1.1
-      version: 2.1.1
+      specifier: ^2.1.2
+      version: 2.1.2
     jsdom:
       specifier: ^31.3.0
       version: 31.3.0
     nitro:
-      specifier: ^3.0.261211-rc
-      version: 3.0.261211-rc
+      specifier: ^3.0.26122300
+      version: 3.0.26122300
     prettier:
       specifier: ^3.10.3
       version: 3.10.3
@@ -276,8 +276,8 @@ importers:
   benchmarks/honojsx:
     dependencies:
       hono:
-        specifier: ^5.0.3
-        version: 5.0.3
+        specifier: ^5.0.5
+        version: 5.0.5
       tslib:
         specifier: 'catalog:'
         version: 2.9.1
@@ -459,7 +459,7 @@ importers:
         version: 26.6.12
       h3:
         specifier: 'catalog:'
-        version: 2.1.1(crossws@0.4.17(srvx@1.0.10))(ocache@0.3.2)
+        version: 2.1.2(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.3)
       tslib:
         specifier: 'catalog:'
         version: 2.9.1
@@ -507,7 +507,7 @@ importers:
         version: 26.6.12
       nitro:
         specifier: 'catalog:'
-        version: 3.0.261211-rc
+        version: 3.0.26122300
       rolldown:
         specifier: 'catalog:'
         version: 1.5.1
@@ -521,20 +521,20 @@ importers:
   packages/cli:
     dependencies:
       '@oclif/core':
-        specifier: ^5.1.18
-        version: 5.1.18
+        specifier: ^5.1.20
+        version: 5.1.20
       '@oclif/plugin-autocomplete':
         specifier: ^4.0.6
         version: 4.0.6(supports-color@8.1.1)
       '@oclif/plugin-help':
-        specifier: ^7.0.13
-        version: 7.0.13
+        specifier: ^7.0.16
+        version: 7.0.16
       '@oclif/plugin-not-found':
-        specifier: ^4.0.8
-        version: 4.0.8(@types/node@26.6.12)
+        specifier: ^4.0.15
+        version: 4.0.15(@types/node@26.6.12)
       '@oclif/plugin-version':
-        specifier: ^3.0.14
-        version: 3.0.14
+        specifier: ^3.0.17
+        version: 3.0.17
       '@oclif/plugin-warn-if-update-available':
         specifier: ^4.0.5
         version: 4.0.5(supports-color@8.1.1)
@@ -544,7 +544,7 @@ importers:
         version: link:../html
       '@oclif/test':
         specifier: ^5.0.3
-        version: 5.0.3(@oclif/core@5.1.18)(supports-color@8.1.1)
+        version: 5.0.3(@oclif/core@5.1.20)(supports-color@8.1.1)
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.12
@@ -576,23 +576,23 @@ importers:
         specifier: workspace:^
         version: link:../ts-html-plugin
       '@rsbuild/plugin-sass':
-        specifier: ^2.1.0
-        version: 2.1.0(@rsbuild/core@2.3.10(core-js@3.42.0))
+        specifier: ^2.1.1
+        version: 2.1.1(@rsbuild/core@2.3.10(core-js@3.42.0))
       '@rspress/core':
-        specifier: ^2.2.0
-        version: 2.2.0(@rspack/core@2.3.7(@swc/helpers@0.5.24))(core-js@3.42.0)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@8.1.1))(supports-color@8.1.1)
+        specifier: ^2.2.1
+        version: 2.2.1(@rspack/core@2.3.7(@swc/helpers@0.5.24))(core-js@3.42.0)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@8.1.1))(supports-color@8.1.1)
       '@rspress/plugin-client-redirects':
-        specifier: ^2.2.0
-        version: 2.2.0(@rspress/core@2.2.0(@rspack/core@2.3.7(@swc/helpers@0.5.24))(core-js@3.42.0)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@8.1.1))(supports-color@8.1.1))
+        specifier: ^2.2.1
+        version: 2.2.1(@rspress/core@2.2.1(@rspack/core@2.3.7(@swc/helpers@0.5.24))(core-js@3.42.0)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@8.1.1))(supports-color@8.1.1))
       '@rspress/plugin-sitemap':
-        specifier: ^2.2.0
-        version: 2.2.0(@rspress/core@2.2.0(@rspack/core@2.3.7(@swc/helpers@0.5.24))(core-js@3.42.0)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@8.1.1))(supports-color@8.1.1))
+        specifier: ^2.2.1
+        version: 2.2.1(@rspress/core@2.2.1(@rspack/core@2.3.7(@swc/helpers@0.5.24))(core-js@3.42.0)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@8.1.1))(supports-color@8.1.1))
       '@rspress/plugin-twoslash':
-        specifier: ^2.2.0
-        version: 2.2.0(@rspress/core@2.2.0(@rspack/core@2.3.7(@swc/helpers@0.5.24))(core-js@3.42.0)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@8.1.1))(supports-color@8.1.1))(react@19.3.1)(supports-color@8.1.1)(typescript@6.0.3)
+        specifier: ^2.2.1
+        version: 2.2.1(@rspress/core@2.2.1(@rspack/core@2.3.7(@swc/helpers@0.5.24))(core-js@3.42.0)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@8.1.1))(supports-color@8.1.1))(react@19.3.1)(supports-color@8.1.1)(typescript@6.0.3)
       '@rspress/plugin-typedoc':
-        specifier: ^2.2.0
-        version: 2.2.0(@rspress/core@2.2.0(@rspack/core@2.3.7(@swc/helpers@0.5.24))(core-js@3.42.0)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@8.1.1))(supports-color@8.1.1))(typescript@6.0.3)
+        specifier: ^2.2.1
+        version: 2.2.1(@rspress/core@2.2.1(@rspack/core@2.3.7(@swc/helpers@0.5.24))(core-js@3.42.0)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@8.1.1))(supports-color@8.1.1))(typescript@6.0.3)
       '@shikijs/transformers':
         specifier: ^4.6.1
         version: 4.6.1
@@ -628,13 +628,13 @@ importers:
         version: 1.1.3(@rsbuild/core@2.3.10(core-js@3.42.0))
       rspress-plugin-file-tree:
         specifier: ^1.0.7
-        version: 1.0.7(@rspress/core@2.2.0(@rspack/core@2.3.7(@swc/helpers@0.5.24))(core-js@3.42.0)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@8.1.1))(supports-color@8.1.1))(supports-color@8.1.1)
+        version: 1.0.7(@rspress/core@2.2.1(@rspack/core@2.3.7(@swc/helpers@0.5.24))(core-js@3.42.0)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@8.1.1))(supports-color@8.1.1))(supports-color@8.1.1)
       rspress-plugin-og:
         specifier: ^0.0.5
         version: 0.0.5(@rspress/shared@1.47.2)(rspress@1.47.2(supports-color@8.1.1)(webpack@5.113.0(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.34.5)))
       rspress-plugin-reading-time:
         specifier: ^1.0.2
-        version: 1.0.2(@rspress/core@2.2.0(@rspack/core@2.3.7(@swc/helpers@0.5.24))(core-js@3.42.0)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@8.1.1))(supports-color@8.1.1))(supports-color@8.1.1)
+        version: 1.0.2(@rspress/core@2.2.1(@rspack/core@2.3.7(@swc/helpers@0.5.24))(core-js@3.42.0)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@8.1.1))(supports-color@8.1.1))(supports-color@8.1.1)
       shiki:
         specifier: ^4.6.1
         version: 4.6.1
@@ -745,7 +745,7 @@ importers:
         version: 5.1.2(vitest@5.1.2)
       h3:
         specifier: 'catalog:'
-        version: 2.1.1(crossws@0.4.17(srvx@1.0.10))(ocache@0.3.2)
+        version: 2.1.2(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.3)
       jsdom:
         specifier: 'catalog:'
         version: 31.3.0
@@ -816,7 +816,7 @@ importers:
         version: 5.1.2(vitest@5.1.2)
       nitro:
         specifier: 'catalog:'
-        version: 3.0.261211-rc
+        version: 3.0.26122300
       rolldown:
         specifier: 'catalog:'
         version: 1.5.1
@@ -1098,14 +1098,14 @@ packages:
   '@fastify/proxy-addr@5.1.3':
     resolution: {integrity: sha512-ptgIgB+abBNTs5lsKNvFaKMCauPaTOE6ZIjxJr3FxCLehmYQQKYGg4srwwNICR9QQlFrYw59jWAo+i9GalVCaw==}
 
-  '@floating-ui/core@1.8.0':
-    resolution: {integrity: sha512-0CIZ5itps/8x7BG8dEIhs53BvCUH2PCoogtakwRTut+Arm58sJooJ0AuZhLw2HJYIR5cMLNPBSS728sPho2khQ==}
+  '@floating-ui/core@1.8.1':
+    resolution: {integrity: sha512-ICELHXRERaMRzWhB8/3NbOyS+2C/bCmb1xblaZnXoI8Uv5L1vRLtw7ZHKKWC3OXstsWfBxQQRYFWnJbE4pR1lA==}
 
-  '@floating-ui/dom@1.8.0':
-    resolution: {integrity: sha512-yXSrzeHZBTZadLOlfyhCkJHNeLJnHRnRInwdZ40L7ZiaAtrBwoYlsDrX3v5zB1Utk7CLfzcOVnVVWoXEky7Ceg==}
+  '@floating-ui/dom@1.8.1':
+    resolution: {integrity: sha512-KNnegGZCJPfvsRRI8EdkX2iV2VLeUgpRg2H7kN4a7YlYLHP1bT3KtN9PDMVdHRbKVSNiZTtyo+fLuVWFJ+RvxQ==}
 
-  '@floating-ui/utils@0.2.12':
-    resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
+  '@floating-ui/utils@0.2.13':
+    resolution: {integrity: sha512-5dSoJ3TQsGLtUbvINWs/cpQv8VIzMF7s3axJYsYdhE7D8CFVwT60c3RTEuXZVCmwlIp36dqaeBQ5mvy4c0A2jg==}
 
   '@fumari/image-size@0.1.1':
     resolution: {integrity: sha512-iaiV2wyzJ4mW358NX4CX3yGit+WjKYzpaQ+rldK9BjL/5jFpeV6ruWnZVq7MEyMn3Gd0DLi8g/79NZAAQaGscw==}
@@ -1590,24 +1590,24 @@ packages:
       '@emnapi/core': ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3
       '@emnapi/runtime': ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3
 
-  '@oclif/core@5.1.18':
-    resolution: {integrity: sha512-+xOC24L+EkmOD6dag7+8YVwg3gBZMLwGfy5AvUB8u3tCyAy1y4oeg0xRczAHbNHeLdGLhmQNnDX5oBP6a7UHKg==}
+  '@oclif/core@5.1.20':
+    resolution: {integrity: sha512-rNDBHedPqEQv4ywaj9lCOURroG+VN7gduvVpXNADECYPpXMkYPSj23wF7WN2Fto8mbrAXm0s//hYbIMI3so7tg==}
     engines: {node: '>=22.0.0'}
 
   '@oclif/plugin-autocomplete@4.0.6':
     resolution: {integrity: sha512-TCdtU3jMG2OJPTIUu9a4qpG/CW6t0ymbk4/GdLfc/o2455AhdYJphIaIpNe772xFhcqceVDg1kWUB5lacDaw2w==}
     engines: {node: '>=22.0.0'}
 
-  '@oclif/plugin-help@7.0.13':
-    resolution: {integrity: sha512-JhT03ovbzGfQ+E/v75MDToDQHJxr6aFXxy8z9BGxaaBGg8v/YCT3peg+XQkvuf3InMaugGqq5vxxXx8V6zE0BA==}
+  '@oclif/plugin-help@7.0.16':
+    resolution: {integrity: sha512-wVbeYWfBsv6Oe5+pVEweVMHUiaY0BN98liGQcV0wXsU2CaNC0M2ne3LJazqoCoUeeE8ZN5NrfVKX6S9HdyhO0w==}
     engines: {node: '>=22.0.0'}
 
-  '@oclif/plugin-not-found@4.0.8':
-    resolution: {integrity: sha512-VnDgyZ5Nl2krHjdnnkbAnLvJsDQD+vT2qspSbN+UO8pIC66y9aIHcRKF1kNz699Bat5dU3UUK4bV8d02d31GZw==}
+  '@oclif/plugin-not-found@4.0.15':
+    resolution: {integrity: sha512-ktGzHJVqNt+/jvMmjsc1xSgs8/licqIEOJNvWX90FNuuzzktoqhZ2JMzf1UEhv7d3LovVXoDEyx5HZCayli0ZA==}
     engines: {node: '>=22.0.0'}
 
-  '@oclif/plugin-version@3.0.14':
-    resolution: {integrity: sha512-aObcBVukZjUZOH9sI9GtVhG1MjDQa1pdQzOppTpEnLtMeHpRbyQxBf2RXL+2FCsU6LKafShqA0vfT4lm/LJpPQ==}
+  '@oclif/plugin-version@3.0.17':
+    resolution: {integrity: sha512-ATc1c82ArcALX9R/660ZGhboImn8S8cURwV6dc6aHmZirkPZDyUaLUekoOr5s+S1Uj5zsk5zJuAm0iJt0SqB/g==}
     engines: {node: '>=22.0.0'}
 
   '@oclif/plugin-warn-if-update-available@4.0.5':
@@ -1866,8 +1866,8 @@ packages:
     peerDependencies:
       '@rsbuild/core': 1.x
 
-  '@rsbuild/plugin-sass@2.1.0':
-    resolution: {integrity: sha512-VPVmjtDIw9AuYOPkpmf6w2dXdKlXvK47Sis+JUw1yxZCdOKNQe/T8YdqnQ1gOLBnfIu3eKAS0d/yzxfjD/zJcw==}
+  '@rsbuild/plugin-sass@2.1.1':
+    resolution: {integrity: sha512-nzhGKKt8COeRWE7tOpTcxudV+jH6De1+T9zTDKQfQrc6xNjawnu1wFkIMblzcQ3I/UGByxamXCyRR73uQYLtuw==}
     peerDependencies:
       '@rsbuild/core': ^2.0.0
     peerDependenciesMeta:
@@ -2053,8 +2053,8 @@ packages:
     resolution: {integrity: sha512-qr8KCKfQ4uqU/HsFIItfN/wxzhO1jMADZEsa6Hr40eWfMN3xywZpjanxC0nkSEmMQIQNNMuSrweGtYCcDtSbzw==}
     engines: {node: '>=14.17.6'}
 
-  '@rspress/core@2.2.0':
-    resolution: {integrity: sha512-yVitaSRwvlSgC7H7QiRZJZgeXPNdDcFtraj7YMddltSnfG2oxC9DsbsVOe5dLyP2ElDDi9y/FRCsoGSxZ+DYYQ==}
+  '@rspress/core@2.2.1':
+    resolution: {integrity: sha512-bIkYRF88h/ZcYVp0alcBqJ6H42U7irkqq3N4PgB26L51O1nyeACqXBOfXqeqxRPbYcEJokkSlKeUntKfKGNwNA==}
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
 
@@ -2114,8 +2114,8 @@ packages:
     resolution: {integrity: sha512-fNk3qH97ShVT5iNursQlZvFTuLST414zLM8TGxpZZL+ua8MdUIGHAhMv+eptETXDCDqzb3mjWONLUXforEI+UQ==}
     engines: {node: '>=14.17.6'}
 
-  '@rspress/plugin-client-redirects@2.2.0':
-    resolution: {integrity: sha512-L9vfk/1ER8xeF8MWTrleNS0EESPiIqJUsHoSWHCl2O7wmSAHi+mYOZUqK/sw/lrO6bQybh0eqG6o1zmlRYft7g==}
+  '@rspress/plugin-client-redirects@2.2.1':
+    resolution: {integrity: sha512-nmPbc125ZxbflakT1MpXd9Ez2Qi+rlS38B4Gr2vRwYT4f5soyHjSCSamWQcvZ6mIA4UM5C5qj+j2SZk1oSt7vA==}
     engines: {node: ^20.19.0 || >=22.12.0}
     peerDependencies:
       '@rspress/core': ^2.1.0-beta.2
@@ -2134,22 +2134,22 @@ packages:
     peerDependencies:
       '@rspress/runtime': ^1.47.2
 
-  '@rspress/plugin-sitemap@2.2.0':
-    resolution: {integrity: sha512-O3GfCIoE7RLkiAGegsJFGMZ1lt3tuoL6nAhscw+CjyMFiPf4nR3t15XePBrxjiZAtDhjE2XBnwsTmVkzr9mgyw==}
+  '@rspress/plugin-sitemap@2.2.1':
+    resolution: {integrity: sha512-3LwevlblAofKHET28nyyqYREieGt5TLBk7t9b1tPbr7BRbKSA1EklLYEbnq8C4Uqc+CPKMZJMgArnappnZaJcQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     peerDependencies:
       '@rspress/core': ^2.1.0-beta.2
 
-  '@rspress/plugin-twoslash@2.2.0':
-    resolution: {integrity: sha512-qcdVVCR7ui3qO85wkiGIfnVM0rL1JsxI+qa7WLH3ZZiw4KXpAXRUbca2eaBbhzdpTblS87ospxlCwKweJZ6ZWg==}
+  '@rspress/plugin-twoslash@2.2.1':
+    resolution: {integrity: sha512-BTZbClzRGfHXb57orX0woad5LFJ7s4hIt2gEKleW8kv+l5aZ/1kde5vucYiqmrkQfmC02tsACabIlaXwcNY4wA==}
     engines: {node: ^20.19.0 || >=22.12.0}
     peerDependencies:
       '@rspress/core': ^2.1.0-beta.2
       react: '>=18.0.0'
       typescript: ^5.5.0 || ^6.0.0
 
-  '@rspress/plugin-typedoc@2.2.0':
-    resolution: {integrity: sha512-3DhfZbisIYwE+v55Mqr3/EMev4rIPqmiwLsrHTvgyn3xSS0N2Iot5FtmBTfm1HbLQ5hFY3b6w8Uci4dTmrtFKA==}
+  '@rspress/plugin-typedoc@2.2.1':
+    resolution: {integrity: sha512-1r+rAjAEMHIfx1iSnhrjNToTenL8gqoEbsxNkG2i0iFGaUNdbwD31UptAGpIsAEwiDlsWCG4LoKaFtDF5PbkHA==}
     engines: {node: ^20.19.0 || >=22.12.0}
     peerDependencies:
       '@rspress/core': ^2.1.0-beta.2
@@ -2161,8 +2161,8 @@ packages:
   '@rspress/shared@1.47.2':
     resolution: {integrity: sha512-JCUq4lrxNGpg+LpQc6lZE07T3V9qikI5iFKmlh32K0EZB0NsHHw6EXPIe5NSaaU8T69XqlqMwlkxS9FK2wp/eA==}
 
-  '@rspress/shared@2.2.0':
-    resolution: {integrity: sha512-dFoAnw6Mdx8cMAOl2XJwNXgfGPVd6xjmpBmB7Ht0biUSHNLa/RT6iA/IyoEPQdRKb/zoUDSlazSg1Cyh6mN9Vg==}
+  '@rspress/shared@2.2.1':
+    resolution: {integrity: sha512-xV9LJy48c54JoGq/Qk6viKFB1oCxQ2AJuXQONJCnyM1rn1qdiehoWMR/4P3QZHP0+uDVA3opOtaf3a0PS7yLCA==}
 
   '@rspress/theme-default@1.47.2':
     resolution: {integrity: sha512-LbJW8U0gBYTSNsZGpBPcJ7p+jPq565wW7YnTydSIPdndyAAApSeDyNlYDyPupKq3ZejUfkEv3R+FSJgs2/VhnA==}
@@ -3055,8 +3055,8 @@ packages:
     resolution: {integrity: sha512-oJFNDJg3kTPwAD1cNn2+WmUq4wFoo09npc3Ydf1D7ED4smRiWrsKnaLxykrTWgyGEcusc87P5dxlAleol9kpkg==}
     engines: {node: '>=20.19.0'}
 
-  env-runner@0.3.11:
-    resolution: {integrity: sha512-jKG29hxqGrL9ktunIwmt9aHbP3n995DGUY1KyXS7iGYFoD/yDdpc2CjJt6remFI3x2H1JOmBBMo0KXxjEQ2G6g==}
+  env-runner@0.3.15:
+    resolution: {integrity: sha512-5BDKWx8imeh01y6xqKfuXKoWY3/gtXCYUPIi7RwTd/p0euaLoY3xICjQWKxmMd3nvledRvKKjFxT9HbYvmgSnQ==}
     hasBin: true
 
   error-stack-parser@2.1.4:
@@ -3352,8 +3352,8 @@ packages:
     resolution: {integrity: sha512-5v6yZd4JK3eMI3FqqCouswVqwugaA9r4dNZB1wwcmrD02QkV5H0y7XBQW8QwQqEaZY1pM9aqORSORhJRdNK44Q==}
     engines: {node: '>=6.0'}
 
-  h3@2.1.1:
-    resolution: {integrity: sha512-yRUnPlR5YTaEjF7QMv1EupeJK8AiWot2VVyIJzMM/7dgdEvWGYCD1bDlTfm0o0tglpagRBlQKmnDliLS+0nFmA==}
+  h3@2.1.2:
+    resolution: {integrity: sha512-dg3f8qE/v9U5KORmzTo8uTpp9HdjnQkEfRrEow0V5t4gxzrLJEA1jR2A+XP4CwaVrVsYN36d02JaS/gezHttTA==}
     engines: {node: '>=20.19.0'}
     hasBin: true
     peerDependencies:
@@ -3444,8 +3444,8 @@ packages:
   highlightjs-vue@1.0.0:
     resolution: {integrity: sha512-PDEfEF102G23vHmPhLyPboFCD+BkMGu+GuJe2d9/eH4FsCwvgBpnc9n0pGE+ffKdph38s6foEZiEjdgHdzp+IA==}
 
-  hono@5.0.3:
-    resolution: {integrity: sha512-2xMH6gh8+aX9cAOtx+IflNZIwEHP5tvs7ENACWW07kyAIAdSqKl3XkfcTvZLfIgmAuPvhOSVcCW6toMOMpHANw==}
+  hono@5.0.5:
+    resolution: {integrity: sha512-mvf36xYOsOlniL5LK7y1wyFKoF3YjoMDn82/IXNgTsYy9XXkpgr3/sfasrgo+ezNMwFjdS9uTOIjiHvtSztumw==}
     engines: {node: '>=22.12.0'}
 
   hookable@6.1.2:
@@ -4344,8 +4344,8 @@ packages:
     resolution: {integrity: sha512-NMPBRMJgiQHjbd8phG3Vebdx4kZ1H121rbl5IkMqeOsahptB9BKo/d7oJ3zTXqTgagn2bWlNSXkh0QUGM31RYg==}
     engines: {node: '>=18'}
 
-  nitro@3.0.261211-rc:
-    resolution: {integrity: sha512-10t9Y/hRS+Cs6mb6fz8JSfF2K6fcRnQHec7vJFKv5wcVgpJghO/TA1gZkrSH4QjKsGr3ZNmuE9iUvaejPggdjg==}
+  nitro@3.0.26122300:
+    resolution: {integrity: sha512-VSoemesx9g+tH+/HjroMywLaBc8XEBoQf3GKKf4r/ihlxM2OfBnIhVXl9Yj3LpTj2qvgufd3DLDB/OOEJ2oavQ==}
     engines: {node: '>=22.22.0'}
     hasBin: true
 
@@ -4379,8 +4379,8 @@ packages:
     resolution: {integrity: sha512-5vvB5+W7ePv+p3uqxi+RcW1XAzLW0/hxt3/4X4Lc4qHudzOhmBiBwOY6DRob4WnanAEGvNcLjF+KNOufrUoEQw==}
     engines: {node: '>=12.20.0'}
 
-  ocache@0.3.2:
-    resolution: {integrity: sha512-wu82jmgyoORtWMBZy6PvyJ8dBhtaOOhCwfRnSKBRbnSLht/RqNUs5WUzOxw5/IikJLMC9e+s1ReReZm4XbrNoQ==}
+  ocache@0.3.3:
+    resolution: {integrity: sha512-FvttiASZtEWuRBKMcue1N1bOPzgBmlZ3Y1ZWgqKg+gEyYuiRQQe4Sf81G86dXCp+wNHFd9iVeWvhZn4iv8McOw==}
 
   on-exit-leak-free@2.1.2:
     resolution: {integrity: sha512-0eJJY6hXLGf1udHwfNftBqH+g73EU4B504nZeKpz1sYRKafAghwxEJunB2O7rDZkL4PGfsMVnTXZ2EjibbqcsA==}
@@ -4657,8 +4657,8 @@ packages:
       react: '>=16.8'
       react-dom: '>=16.8'
 
-  react-router-dom@7.18.7:
-    resolution: {integrity: sha512-EBWBKV1TjvScebAIvidowN0Bfh9Bg7p54IDBRVJkFXz0wBKTBblDNLxUvCewx/GdzTiC7VWV/MOjWqsLWEMygA==}
+  react-router-dom@7.18.8:
+    resolution: {integrity: sha512-tBoMzcF25ShzymD2MtGwU7DZ08PXebgwGbHXS2VZS13Y0Ghm0K0cKxire4/WFaPxcZlpNFJNpa4byabt6l1sAQ==}
     engines: {node: '>=20.0.0'}
     peerDependencies:
       react: '>=18'
@@ -4670,8 +4670,8 @@ packages:
     peerDependencies:
       react: '>=16.8'
 
-  react-router@7.18.7:
-    resolution: {integrity: sha512-nXl672FFobymVY/Ywbo0DnlXV/+VXOB5pOslCeuVqoegwwL7sau2yASdyGoWHvPRxAoqUBrAiFZRdli4nT7Wow==}
+  react-router@7.18.8:
+    resolution: {integrity: sha512-LnPnMZTy6gMR7HWjFAC30coppvwdLOfLgjG0qCkagWg5lc6mwlZngf1UxIW4iONj/DM91q+uttSr4w298Jytsw==}
     engines: {node: '>=20.0.0'}
     peerDependencies:
       '@types/react': '>=18'
@@ -5163,8 +5163,8 @@ packages:
   sprintf-js@1.0.3:
     resolution: {integrity: sha512-D9cPgkvLlV3t3IzL0D0YLvGA9Ahk4PcvVwUbN0dSGr1aP0Nrt4AEnTUbuGvquEC0mA64Gqt1fzirlRs5ibXx8g==}
 
-  srvx@1.0.10:
-    resolution: {integrity: sha512-3kIzb8RHaNTTuQEy/9hgh/UQudSzqYP6kZzyzBBULm1D4kGbgBU867Q/2kCfWS0X3GZuVEgmOKcY0nAXXBePXg==}
+  srvx@1.0.11:
+    resolution: {integrity: sha512-EiQ9BorpHby+cp3qjYhQ/zIV4TYW7MrFqj20c64nkpScOpSC5Vx66kvmonm61q4oWm3dlk94KpWFntbo9sLVmg==}
     engines: {node: '>=20.16.0'}
     hasBin: true
 
@@ -5879,16 +5879,16 @@ snapshots:
       '@fastify/forwarded': 3.1.2
       ipaddr.js: 2.5.0
 
-  '@floating-ui/core@1.8.0':
+  '@floating-ui/core@1.8.1':
     dependencies:
-      '@floating-ui/utils': 0.2.12
+      '@floating-ui/utils': 0.2.13
 
-  '@floating-ui/dom@1.8.0':
+  '@floating-ui/dom@1.8.1':
     dependencies:
-      '@floating-ui/core': 1.8.0
-      '@floating-ui/utils': 0.2.12
+      '@floating-ui/core': 1.8.1
+      '@floating-ui/utils': 0.2.13
 
-  '@floating-ui/utils@0.2.12': {}
+  '@floating-ui/utils@0.2.13': {}
 
   '@fumari/image-size@0.1.1': {}
 
@@ -6376,7 +6376,7 @@ snapshots:
       '@tybys/wasm-util': 0.10.5
     optional: true
 
-  '@oclif/core@5.1.18':
+  '@oclif/core@5.1.20':
     dependencies:
       ansi-escapes: 4.3.2
       ansis: 3.17.0
@@ -6399,35 +6399,35 @@ snapshots:
 
   '@oclif/plugin-autocomplete@4.0.6(supports-color@8.1.1)':
     dependencies:
-      '@oclif/core': 5.1.18
+      '@oclif/core': 5.1.20
       ansis: 3.17.0
       debug: 4.4.3(supports-color@8.1.1)
       ejs: 3.1.10
     transitivePeerDependencies:
       - supports-color
 
-  '@oclif/plugin-help@7.0.13':
+  '@oclif/plugin-help@7.0.16':
     dependencies:
-      '@oclif/core': 5.1.18
+      '@oclif/core': 5.1.20
 
-  '@oclif/plugin-not-found@4.0.8(@types/node@26.6.12)':
+  '@oclif/plugin-not-found@4.0.15(@types/node@26.6.12)':
     dependencies:
       '@inquirer/prompts': 7.10.1(@types/node@26.6.12)
-      '@oclif/core': 5.1.18
+      '@oclif/core': 5.1.20
       ansis: 3.17.0
       fast-levenshtein: 3.0.0
     transitivePeerDependencies:
       - '@types/node'
 
-  '@oclif/plugin-version@3.0.14':
+  '@oclif/plugin-version@3.0.17':
     dependencies:
-      '@oclif/core': 5.1.18
+      '@oclif/core': 5.1.20
       ansis: 3.17.0
       which: 4.0.0
 
   '@oclif/plugin-warn-if-update-available@4.0.5(supports-color@8.1.1)':
     dependencies:
-      '@oclif/core': 5.1.18
+      '@oclif/core': 5.1.20
       ansis: 3.17.0
       debug: 4.4.3(supports-color@8.1.1)
       lodash: 4.18.1
@@ -6436,9 +6436,9 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@oclif/test@5.0.3(@oclif/core@5.1.18)(supports-color@8.1.1)':
+  '@oclif/test@5.0.3(@oclif/core@5.1.20)(supports-color@8.1.1)':
     dependencies:
-      '@oclif/core': 5.1.18
+      '@oclif/core': 5.1.20
       ansis: 3.17.0
       debug: 4.4.3(supports-color@8.1.1)
     transitivePeerDependencies:
@@ -6620,7 +6620,7 @@ snapshots:
       reduce-configs: 1.1.2
       sass-embedded: 1.109.0
 
-  '@rsbuild/plugin-sass@2.1.0(@rsbuild/core@2.3.10(core-js@3.42.0))':
+  '@rsbuild/plugin-sass@2.1.1(@rsbuild/core@2.3.10(core-js@3.42.0))':
     dependencies:
       deepmerge: 4.3.1
       loader-utils: 2.0.4
@@ -6806,14 +6806,14 @@ snapshots:
       - webpack
       - webpack-hot-middleware
 
-  '@rspress/core@2.2.0(@rspack/core@2.3.7(@swc/helpers@0.5.24))(core-js@3.42.0)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@8.1.1))(supports-color@8.1.1)':
+  '@rspress/core@2.2.1(@rspack/core@2.3.7(@swc/helpers@0.5.24))(core-js@3.42.0)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@8.1.1))(supports-color@8.1.1)':
     dependencies:
       '@fumari/image-size': 0.1.1
       '@mdx-js/mdx': 3.1.1(supports-color@8.1.1)
       '@mdx-js/react': 3.1.1(@types/react@19.3.4)(react@19.3.1)
       '@rsbuild/core': 2.3.10(core-js@3.42.0)
       '@rsbuild/plugin-react': 2.1.1(@rsbuild/core@2.3.10(core-js@3.42.0))(@rspack/core@2.3.7(@swc/helpers@0.5.24))
-      '@rspress/shared': 2.2.0(core-js@3.42.0)(supports-color@8.1.1)
+      '@rspress/shared': 2.2.1(core-js@3.42.0)(supports-color@8.1.1)
       '@shikijs/rehype': 4.6.1
       '@shikijs/transformers': 4.6.1
       '@types/mdast': 4.0.4
@@ -6835,7 +6835,7 @@ snapshots:
       react-dom: 19.3.1(react@19.3.1)
       react-lazy-with-preload: 2.2.1
       react-render-to-markdown: 19.2.0(react@19.3.1)
-      react-router-dom: 7.18.7(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react-router-dom: 7.18.8(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       rehype-external-links: 3.0.0
       rehype-raw: 7.0.0
       remark-cjk-friendly: 2.3.5(@types/mdast@4.0.4)(mdast-util-to-markdown@2.2.6)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@8.1.1))(unified@11.0.5)
@@ -6897,9 +6897,9 @@ snapshots:
     dependencies:
       '@rspress/shared': 1.47.2
 
-  '@rspress/plugin-client-redirects@2.2.0(@rspress/core@2.2.0(@rspack/core@2.3.7(@swc/helpers@0.5.24))(core-js@3.42.0)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@8.1.1))(supports-color@8.1.1))':
+  '@rspress/plugin-client-redirects@2.2.1(@rspress/core@2.2.1(@rspack/core@2.3.7(@swc/helpers@0.5.24))(core-js@3.42.0)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@8.1.1))(supports-color@8.1.1))':
     dependencies:
-      '@rspress/core': 2.2.0(@rspack/core@2.3.7(@swc/helpers@0.5.24))(core-js@3.42.0)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@8.1.1))(supports-color@8.1.1)
+      '@rspress/core': 2.2.1(@rspack/core@2.3.7(@swc/helpers@0.5.24))(core-js@3.42.0)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@8.1.1))(supports-color@8.1.1)
 
   '@rspress/plugin-container-syntax@1.47.2':
     dependencies:
@@ -6914,14 +6914,14 @@ snapshots:
       '@rspress/runtime': 1.47.2
       medium-zoom: 1.1.0
 
-  '@rspress/plugin-sitemap@2.2.0(@rspress/core@2.2.0(@rspack/core@2.3.7(@swc/helpers@0.5.24))(core-js@3.42.0)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@8.1.1))(supports-color@8.1.1))':
+  '@rspress/plugin-sitemap@2.2.1(@rspress/core@2.2.1(@rspack/core@2.3.7(@swc/helpers@0.5.24))(core-js@3.42.0)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@8.1.1))(supports-color@8.1.1))':
     dependencies:
-      '@rspress/core': 2.2.0(@rspack/core@2.3.7(@swc/helpers@0.5.24))(core-js@3.42.0)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@8.1.1))(supports-color@8.1.1)
+      '@rspress/core': 2.2.1(@rspack/core@2.3.7(@swc/helpers@0.5.24))(core-js@3.42.0)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@8.1.1))(supports-color@8.1.1)
 
-  '@rspress/plugin-twoslash@2.2.0(@rspress/core@2.2.0(@rspack/core@2.3.7(@swc/helpers@0.5.24))(core-js@3.42.0)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@8.1.1))(supports-color@8.1.1))(react@19.3.1)(supports-color@8.1.1)(typescript@6.0.3)':
+  '@rspress/plugin-twoslash@2.2.1(@rspress/core@2.2.1(@rspack/core@2.3.7(@swc/helpers@0.5.24))(core-js@3.42.0)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@8.1.1))(supports-color@8.1.1))(react@19.3.1)(supports-color@8.1.1)(typescript@6.0.3)':
     dependencies:
-      '@floating-ui/dom': 1.8.0
-      '@rspress/core': 2.2.0(@rspack/core@2.3.7(@swc/helpers@0.5.24))(core-js@3.42.0)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@8.1.1))(supports-color@8.1.1)
+      '@floating-ui/dom': 1.8.1
+      '@rspress/core': 2.2.1(@rspack/core@2.3.7(@swc/helpers@0.5.24))(core-js@3.42.0)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@8.1.1))(supports-color@8.1.1)
       '@shikijs/twoslash': 4.6.1(supports-color@8.1.1)(typescript@6.0.3)
       mdast-util-from-markdown: 2.1.0(supports-color@8.1.1)
       mdast-util-gfm: 3.1.0(supports-color@8.1.1)
@@ -6933,9 +6933,9 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@rspress/plugin-typedoc@2.2.0(@rspress/core@2.2.0(@rspack/core@2.3.7(@swc/helpers@0.5.24))(core-js@3.42.0)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@8.1.1))(supports-color@8.1.1))(typescript@6.0.3)':
+  '@rspress/plugin-typedoc@2.2.1(@rspress/core@2.2.1(@rspack/core@2.3.7(@swc/helpers@0.5.24))(core-js@3.42.0)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@8.1.1))(supports-color@8.1.1))(typescript@6.0.3)':
     dependencies:
-      '@rspress/core': 2.2.0(@rspack/core@2.3.7(@swc/helpers@0.5.24))(core-js@3.42.0)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@8.1.1))(supports-color@8.1.1)
+      '@rspress/core': 2.2.1(@rspack/core@2.3.7(@swc/helpers@0.5.24))(core-js@3.42.0)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@8.1.1))(supports-color@8.1.1)
       typedoc: 0.28.20(typescript@6.0.3)
       typedoc-plugin-markdown: 4.14.1(typedoc@0.28.20(typescript@6.0.3))
     transitivePeerDependencies:
@@ -6956,7 +6956,7 @@ snapshots:
       lodash-es: 4.18.1
       unified: 10.1.2
 
-  '@rspress/shared@2.2.0(core-js@3.42.0)(supports-color@8.1.1)':
+  '@rspress/shared@2.2.1(core-js@3.42.0)(supports-color@8.1.1)':
     dependencies:
       '@rsbuild/core': 2.3.10(core-js@3.42.0)
       '@shikijs/rehype': 4.6.1
@@ -7693,9 +7693,9 @@ snapshots:
       shebang-command: 2.0.0
       which: 2.0.2
 
-  crossws@0.4.17(srvx@1.0.10):
+  crossws@0.4.17(srvx@1.0.11):
     optionalDependencies:
-      srvx: 1.0.10
+      srvx: 1.0.11
 
   csstype@3.2.4: {}
 
@@ -7820,10 +7820,10 @@ snapshots:
 
   entities@9.0.0: {}
 
-  env-runner@0.3.11:
+  env-runner@0.3.15:
     dependencies:
-      crossws: 0.4.17(srvx@1.0.10)
-      srvx: 1.0.10
+      crossws: 0.4.17(srvx@1.0.11)
+      srvx: 1.0.11
 
   error-stack-parser@2.1.4:
     dependencies:
@@ -8190,13 +8190,13 @@ snapshots:
       section-matter: 1.0.0
       strip-bom-string: 1.0.0
 
-  h3@2.1.1(crossws@0.4.17(srvx@1.0.10))(ocache@0.3.2):
+  h3@2.1.2(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.3):
     dependencies:
       rou3: 1.0.0
-      srvx: 1.0.10
+      srvx: 1.0.11
     optionalDependencies:
-      crossws: 0.4.17(srvx@1.0.10)
-      ocache: 0.3.2
+      crossws: 0.4.17(srvx@1.0.11)
+      ocache: 0.3.3
 
   has-flag@4.0.0: {}
 
@@ -8381,7 +8381,7 @@ snapshots:
 
   highlightjs-vue@1.0.0: {}
 
-  hono@5.0.3: {}
+  hono@5.0.5: {}
 
   hookable@6.1.2: {}
 
@@ -9737,14 +9737,14 @@ snapshots:
     dependencies:
       content-type: 2.1.0
 
-  nitro@3.0.261211-rc:
+  nitro@3.0.26122300:
     dependencies:
-      crossws: 0.4.17(srvx@1.0.10)
-      env-runner: 0.3.11
-      h3: 2.1.1(crossws@0.4.17(srvx@1.0.10))(ocache@0.3.2)
-      ocache: 0.3.2
+      crossws: 0.4.17(srvx@1.0.11)
+      env-runner: 0.3.15
+      h3: 2.1.2(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.3)
+      ocache: 0.3.3
       rou3: 1.0.0
-      srvx: 1.0.10
+      srvx: 1.0.11
 
   node-addon-api@7.1.1:
     optional: true
@@ -9763,7 +9763,7 @@ snapshots:
 
   obug@3.0.0: {}
 
-  ocache@0.3.2: {}
+  ocache@0.3.3: {}
 
   on-exit-leak-free@2.1.2: {}
 
@@ -10041,11 +10041,11 @@ snapshots:
       react-dom: 18.3.1(react@18.3.1)
       react-router: 6.30.6(react@18.3.1)
 
-  react-router-dom@7.18.7(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
+  react-router-dom@7.18.8(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
-      react-router: 7.18.7(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react-router: 7.18.8(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
     transitivePeerDependencies:
       - '@types/react'
 
@@ -10054,7 +10054,7 @@ snapshots:
       '@remix-run/router': 1.23.4
       react: 18.3.1
 
-  react-router@7.18.7(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
+  react-router@7.18.8(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
       cookie: 1.1.1
       react: 19.3.1
@@ -10351,9 +10351,9 @@ snapshots:
     dependencies:
       fs-extra: 11.4.1
 
-  rspress-plugin-devkit@1.0.1(@rspress/core@2.2.0(@rspack/core@2.3.7(@swc/helpers@0.5.24))(core-js@3.42.0)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@8.1.1))(supports-color@8.1.1))(supports-color@8.1.1):
+  rspress-plugin-devkit@1.0.1(@rspress/core@2.2.1(@rspack/core@2.3.7(@swc/helpers@0.5.24))(core-js@3.42.0)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@8.1.1))(supports-color@8.1.1))(supports-color@8.1.1):
     dependencies:
-      '@rspress/core': 2.2.0(@rspack/core@2.3.7(@swc/helpers@0.5.24))(core-js@3.42.0)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@8.1.1))(supports-color@8.1.1)
+      '@rspress/core': 2.2.1(@rspack/core@2.3.7(@swc/helpers@0.5.24))(core-js@3.42.0)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@8.1.1))(supports-color@8.1.1)
       '@types/estree-jsx': 1.0.5
       '@types/hast': 3.0.5
       '@types/mdast': 4.0.4
@@ -10371,10 +10371,10 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  rspress-plugin-file-tree@1.0.7(@rspress/core@2.2.0(@rspack/core@2.3.7(@swc/helpers@0.5.24))(core-js@3.42.0)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@8.1.1))(supports-color@8.1.1))(supports-color@8.1.1):
+  rspress-plugin-file-tree@1.0.7(@rspress/core@2.2.1(@rspack/core@2.3.7(@swc/helpers@0.5.24))(core-js@3.42.0)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@8.1.1))(supports-color@8.1.1))(supports-color@8.1.1):
     dependencies:
-      '@rspress/core': 2.2.0(@rspack/core@2.3.7(@swc/helpers@0.5.24))(core-js@3.42.0)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@8.1.1))(supports-color@8.1.1)
-      rspress-plugin-devkit: 1.0.1(@rspress/core@2.2.0(@rspack/core@2.3.7(@swc/helpers@0.5.24))(core-js@3.42.0)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@8.1.1))(supports-color@8.1.1))(supports-color@8.1.1)
+      '@rspress/core': 2.2.1(@rspack/core@2.3.7(@swc/helpers@0.5.24))(core-js@3.42.0)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@8.1.1))(supports-color@8.1.1)
+      rspress-plugin-devkit: 1.0.1(@rspress/core@2.2.1(@rspack/core@2.3.7(@swc/helpers@0.5.24))(core-js@3.42.0)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@8.1.1))(supports-color@8.1.1))(supports-color@8.1.1)
     transitivePeerDependencies:
       - supports-color
 
@@ -10385,11 +10385,11 @@ snapshots:
       sharp: 0.34.5
       ufo: 1.6.4
 
-  rspress-plugin-reading-time@1.0.2(@rspress/core@2.2.0(@rspack/core@2.3.7(@swc/helpers@0.5.24))(core-js@3.42.0)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@8.1.1))(supports-color@8.1.1))(supports-color@8.1.1):
+  rspress-plugin-reading-time@1.0.2(@rspress/core@2.2.1(@rspack/core@2.3.7(@swc/helpers@0.5.24))(core-js@3.42.0)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@8.1.1))(supports-color@8.1.1))(supports-color@8.1.1):
     dependencies:
-      '@rspress/core': 2.2.0(@rspack/core@2.3.7(@swc/helpers@0.5.24))(core-js@3.42.0)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@8.1.1))(supports-color@8.1.1)
+      '@rspress/core': 2.2.1(@rspack/core@2.3.7(@swc/helpers@0.5.24))(core-js@3.42.0)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@8.1.1))(supports-color@8.1.1)
       reading-time: 1.5.0
-      rspress-plugin-devkit: 1.0.1(@rspress/core@2.2.0(@rspack/core@2.3.7(@swc/helpers@0.5.24))(core-js@3.42.0)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@8.1.1))(supports-color@8.1.1))(supports-color@8.1.1)
+      rspress-plugin-devkit: 1.0.1(@rspress/core@2.2.1(@rspack/core@2.3.7(@swc/helpers@0.5.24))(core-js@3.42.0)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@8.1.1))(supports-color@8.1.1))(supports-color@8.1.1)
     transitivePeerDependencies:
       - supports-color
 
@@ -10718,7 +10718,7 @@ snapshots:
 
   sprintf-js@1.0.3: {}
 
-  srvx@1.0.10: {}
+  srvx@1.0.11: {}
 
   stack-trace@1.0.0-pre2: {}
 
