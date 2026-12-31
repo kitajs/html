@@ -20,7 +20,7 @@
     "@rspress/plugin-sitemap": "^2.2.1",
     "@rspress/plugin-twoslash": "^2.2.1",
     "@rspress/plugin-typedoc": "^2.2.1",
-    "@shikijs/transformers": "^4.6.1",
+    "@shikijs/transformers": "^4.8.2",
     "@types/mdast": "^4.0.4",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
