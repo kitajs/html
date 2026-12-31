@@ -51,11 +51,11 @@
     }
   },
   "dependencies": {
-    "@oclif/core": "^5.1.18",
+    "@oclif/core": "^5.1.20",
     "@oclif/plugin-autocomplete": "^4.0.6",
-    "@oclif/plugin-help": "^7.0.13",
-    "@oclif/plugin-not-found": "^4.0.8",
-    "@oclif/plugin-version": "^3.0.14",
+    "@oclif/plugin-help": "^7.0.16",
+    "@oclif/plugin-not-found": "^4.0.15",
+    "@oclif/plugin-version": "^3.0.17",
     "@oclif/plugin-warn-if-update-available": "^4.0.5"
   },
   "devDependencies": {
